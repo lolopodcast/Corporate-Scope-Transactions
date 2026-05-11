@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMMC W12 · Corporate Scope & Transactions</title>
+<meta name="description" content="SMMC EMI Week 12 — Corporate Scope, Transactions, and Restructuring · Prof. Shihmin Lo, NCNU IBS">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: { extend: { fontFamily: { sans: ['Inter','sans-serif'], serif: ['Merriweather','serif'] } } }
+};
+</script>
+<style>
+  html, body { overflow-x: hidden; }
+  body { font-family: 'Inter', sans-serif; }
+  @keyframes fadeInUp { from{opacity:0;transform:translateY(15px)} to{opacity:1;transform:translateY(0)} }
+  .animate-fade-in { animation: fadeInUp 0.5s ease-out forwards; }
+  .perspective { perspective: 1000px; }
+  .transform-style-3d { transform-style: preserve-3d; }
+  .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .rotate-y-180 { transform: rotateY(180deg); }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+  .dark ::-webkit-scrollbar-thumb { background: #475569; }
+  ::selection { background: #004030; color: #fff; }
+  .dark ::selection { background: #D8C3A5; color: #004030; }
+  /* 局部防護：僅 UI 裝飾元素禁選 */
+  header, footer, button, [role="button"], .ui-decoration { -webkit-user-select: none; user-select: none; }
+  input, textarea, select { -webkit-user-select: text; user-select: text; }
+  /* 版權 toast */
+  .copyright-toast {
+    position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
+    background: rgba(0,64,48,0.95); color: #D8C3A5; padding: 12px 24px;
+    border-radius: 8px; font-size: 13px; z-index: 9999;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3); pointer-events: none;
+    animation: fadeInOut 2s ease-in-out;
+  }
+  @keyframes fadeInOut {
+    0%, 100% { opacity: 0; }
+    20%, 80% { opacity: 1; }
+  }
+</style>
+</head>
+<body class="bg-[#f4f4f4] dark:bg-[#121212] text-slate-800 dark:text-slate-200">
+
+<script>
+// ===== 前端防禦初始化 =====
+(function(){
+  const ALLOWED = ['lolopodcast.github.io','localhost','127.0.0.1',''];
+  const REDIRECT = 'https://www.ibs.ncnu.edu.tw/index.php/faculty/tenured-professor/299-smlo';
+  const host = location.hostname;
+  if (host && !ALLOWED.some(d => host === d || (d && host.endsWith('.'+d)))) {
+    document.body.innerHTML = '<div style="text-align:center;padding:60px;font-family:sans-serif"><h1>Access Denied</h1><p>This resource is not authorised on this domain.</p></div>';
+    setTimeout(() => location.href = REDIRECT, 3000);
+    return;
+  }
+  if (window.self !== window.top) {
+    try { window.top.location.href = window.self.location.href; }
+    catch(e) { document.body.innerHTML = '<div style="text-align:center;padding:60px"><h1>Frame Blocked</h1><p>This content cannot be embedded.</p></div>'; }
+  }
+})();
+
+// 版權提示
+const COPYRIGHT_MSG = 'Intellectual Property of Prof. Shihmin Lo';
+const showCopyrightToast = () => {
+  let toast = document.getElementById('cprToast');
+  if (toast) toast.remove();
+  toast = document.createElement('div');
+  toast.id = 'cprToast';
+  toast.className = 'copyright-toast';
+  toast.textContent = '© ' + COPYRIGHT_MSG;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 2000);
+};
+
+document.addEventListener('contextmenu', e => {
+  const sel = window.getSelection().toString().trim();
+  const isImg = e.target.tagName === 'IMG' || e.target.closest('svg');
+  if (sel.length > 0) return true;
+  if (isImg) { e.preventDefault(); showCopyrightToast(); return; }
+  e.preventDefault(); showCopyrightToast();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'F12') { e.preventDefault(); showCopyrightToast(); return; }
+  if (e.ctrlKey && e.key.toLowerCase() === 'u') { e.preventDefault(); showCopyrightToast(); return; }
+  if (e.ctrlKey && e.shiftKey && ['i','j','c'].includes(e.key.toLowerCase())) { e.preventDefault(); showCopyrightToast(); return; }
+});
+document.addEventListener('dragstart', e => {
+  if (e.target.tagName === 'IMG' || e.target.closest('svg')) e.preventDefault();
+});
+</script>
+
+<div id="root"></div>
+
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<script type="text/babel" data-presets="env,react">
+const { useState, useEffect, useRef, useMemo } = React;
+
+// ============== 答案混淆 ==============
+const _SALT = 'SMMC2026W12';
+const _e = (s, n) => {
+  const p = s + ':' + n;
+  let r = '';
+  for (let i = 0; i < p.length; i++)
+    r += String.fromCharCode(p.charCodeAt(i) ^ ((i + 7) * 3 & 0xFF));
+  return btoa(r);
+};
+const _d = (token) => {
+  const decoded = atob(token);
+  let r = '';
+  for (let i = 0; i < decoded.length; i++)
+    r += String.fromCharCode(decoded.charCodeAt(i) ^ ((i + 7) * 3 & 0xFF));
+  return parseInt(r.split(':')[1], 10);
+};
+const _A0 = _e(_SALT, 0), _A1 = _e(_SALT, 1), _A2 = _e(_SALT, 2), _A3 = _e(_SALT, 3);
+
+// ============== 動態模組常數 ==============
+const NUM_LEARN = 6;
+const TOTAL = 1 + NUM_LEARN + 3;
+const IDX_LAB = NUM_LEARN + 1;
+const IDX_RES = NUM_LEARN + 2;
+const IDX_ANA = NUM_LEARN + 3;
+
+// ============== SVG Icons ==============
+const IconBookOpen = ({size=20}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>;
+const IconHome = ({size=18}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>;
+const IconMenu = ({size=20}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>;
+const IconX = ({size=18}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>;
+const IconMoon = ({size=18}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>;
+const IconSun = ({size=18}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>;
+const IconPlay = ({size=16}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>;
+const IconPause = ({size=16}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>;
+const IconSquare = ({size=14}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>;
+const IconArrowRight = ({size=16}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>;
+const IconActivity = ({size=18}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>;
+const IconGlobe = ({size=18}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>;
+const IconZapLab = ({size=18}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 2v6L4 14h16l-5-6V2"/><path d="M9 2h6"/><path d="M4 14a8 8 0 0 0 16 0"/></svg>;
+const IconLayers = ({size=18}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>;
+const IconTrendingUp = ({size=18}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>;
+const IconCpu = ({size=18}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>;
+const IconFlag = ({size=18}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>;
+const IconZap = ({size=18}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>;
+const IconRefresh = ({size=14}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>;
+
+// ============== 雙語 dict ==============
+const dict = {
+  zh: {
+    brand: "SMMC",
+    title: "W12 · 公司範疇與交易模式",
+    subtitle: "Corporate Scope, Transactions, and Restructuring",
+    nav_modules: "單元目錄", nav_prev: "上一單元", nav_next: "下一單元", nav_home: "首頁",
+    key_terms: "關鍵專有名詞", flip_prompt: "點擊翻轉",
+    flip_status: "已讀 {read} / 已顯示 {shown} / 總計 {total}",
+    flip_next: "下一組", flip_retry: "重新開始",
+    audio_read: "語音導覽",
+    quiz_title: "模組知識檢定",
+    quiz_status: "答對 {correct} / 已答 {answered} / 總計 {total}",
+    quiz_next: "下一組", quiz_retry: "重新測驗",
+    submit: "提交答案",
+    score: "得分", correct: "正確", incorrect: "錯誤", explanation: "解析",
+    overview_label: "Overview 概述",
+    highlights_label: "Highlights 重點",
+    deep_dive_label: "Deep Dive 深入解析",
+    wrapup_label: "Wrap-up 總結",
+
+    // Analytics
+    analytics_title: "學習歷程分析",
+    analytics_desc: "本面板記錄您在每個模組的瀏覽時間、互動點擊、學習卡使用率與測驗答對率，並提供弱點分析與複習建議。資料儲存於本機瀏覽器，可匯出 CSV 作為學習歷程證明。",
+    analytics_form_title: "基本資料",
+    analytics_group: "組別", analytics_group_select: "請選擇", analytics_dept: "系級",
+    analytics_dept_ph: "例：IBS3",
+    analytics_id: "學號", analytics_id_ph: "例：113212599",
+    analytics_name_en: "英文姓名", analytics_name_en_ph: "例：Shihmin Lo",
+    analytics_name_zh: "中文姓名", analytics_name_zh_ph: "例：王阿吉",
+    analytics_export_csv: "匯出 CSV 歷程記錄",
+    analytics_fill_required: "請填寫完整資訊以解鎖匯出",
+    analytics_refresh_prompt: "是否刷新紀錄儲存？",
+    group_options: ["G1","G2","G3","G4","G5","G6","G7","G8","G9","G10","G11","G12","Others"],
+    analytics_total_time: "總學習時間", analytics_total_clicks: "總互動點擊",
+    analytics_overall_acc: "總體測驗答對率",
+    analytics_card_usage: "學習卡使用率",
+    analytics_module: "模組", analytics_time: "停留時間",
+    analytics_clicks: "點擊次數", analytics_acc: "答對率",
+    analytics_correct_ans_total: "答對 / 已填答 / 總題數",
+    analytics_cards_read_total: "已讀 / 總卡數",
+    analytics_no_data: "尚未測驗", analytics_sec: "秒", analytics_times: "次",
+    analytics_progress_title: "整體學習進度",
+    analytics_progress_visited: "已瀏覽", analytics_progress_not_visited: "未瀏覽",
+    analytics_progress_quiz_done: "已測驗",
+    analytics_wp_title: "弱點分析與複習建議",
+    analytics_wp_incorrect: "答錯題目：",
+    analytics_wp_goto: "→ 前往複習此模組",
+    analytics_wp_allpass: "所有已測驗模組答對率均達 75% 以上，表現優異！",
+    analytics_wp_saved: "💾 學習歷程已自動儲存於本機瀏覽器",
+    analytics_wp_clear: "🗑 清除歷程",
+    analytics_wp_clear_confirm: "確定要清除所有學習歷程資料嗎？此操作無法復原。",
+    analytics_wp_tts_intro: "以下是您的弱點分析。",
+    analytics_wp_tts_module: "模組：{name}，答對率 {acc}%，建議複習。",
+    analytics_wp_tts_allpass: "恭喜！所有已測驗模組答對率均達 75% 以上。",
+
+    // M0
+    m0_nav: "0. 執行概要",
+    m0_title: "公司範疇與交易：成長、治理與重組",
+    m0_intro: "本週主題承接 W11 公司策略三階層，深入探討企業如何成長、如何治理交易，以及如何重組。我們會從三個核心提問展開：第一，公司應該選擇進入哪些業務領域？這牽涉到範疇（Scope）的決策，包含垂直整合（V.I.）、水平多角化（H.D./P.D.）、地理擴張（G.E.）三大成長向量，以及綜效（Synergy）的關鍵判斷——關聯多角化還是非關聯多角化。第二，公司如何治理對外交易？我們會沿著從市場（Market）到階層（Hierarchy）的治理光譜，逐一拆解現貨交易、長期合約、策略聯盟、合資、併購五種模式的特性與適用情境。第三，當公司決定外部成長或重組時，該採取哪種模式？我們會比較有機成長（Greenfield）、併購（M&A）、撤資（Divestitures，含 Carve-out / Spin-off / Split-off）三大途徑。整週課程以 TSMC 全球佈局、半導體 IDM vs. Foundry、Apple 多角化、三大航空聯盟等真實案例貫穿，幫助你建立從策略到執行的完整視野。",
+    m0_why: "為什麼公司範疇與交易模式如此重要？",
+    m0_why_desc: "策略不只是「做什麼」，更是「在哪做、跟誰做、怎麼做」。範疇決策決定公司的疆界，交易模式決定資源如何流動，重組決策決定企業如何蛻變。掌握這三者，才能在快速變動的全球競爭中找到最佳成長路徑。",
+    m0_modules: [
+      { num: "01", title: "公司範疇與三向量", desc: "V.I. / H.D.P.D. / G.E. 三大成長向量，加上 Scale-up，繪製企業成長立體座標。" },
+      { num: "02", title: "多角化與綜效", desc: "Related vs. Unrelated Diversification，以 Apple iPhone 生態系 vs. Apple Car 為對照案例。" },
+      { num: "03", title: "整合與分工", desc: "IDM Model vs. Foundry+OSAT，以 Intel/Samsung vs. TSMC/ASE 拆解半導體業的結構演進。" },
+      { num: "04", title: "治理光譜五階段", desc: "Spot Market → Long-term → Strategic Alliance → JV → M&A，含三大航空聯盟與 JASM 合資案例。" },
+      { num: "05", title: "併購深度解析", desc: "Merger 合併、Acquisition 收購、Hostile Takeover 敵意併購，搭配 Pre/During/Post M&A 三階段流程。" },
+      { num: "06", title: "撤資與重組", desc: "Carve-out / Spin-off / Split-off 三種撤資模式，以 cashflow ⇄ shares 拆解差異。" }
+    ],
+    m0_stats: [
+      { val: "3", label: "成長向量" },
+      { val: "5", label: "治理模式" },
+      { val: "3+3", label: "成長與撤資選項" },
+      { val: "10+", label: "真實案例" }
+    ],
+    m0_start: "開始學習 →",
+
+    // M1 Corporate Scope
+    m1_nav: "1. 公司範疇與三向量",
+    m1_title: "公司範疇與三大成長向量",
+    m1_overview: "公司範疇（Corporate Scope）回答「我們應該做什麼業務？」這個根本問題。範疇可沿著三個正交向量擴張：垂直整合（向上下游延伸）、水平多角化（增加產品線或品牌）、地理擴張（跨越國界）。第四種選項是 Scale-up——不改變範疇，純粹擴大規模。",
+    m1_highlights: ["V.I. 垂直整合", "H.D. 水平多角化", "P.D. 產品多角化", "G.E. 地理擴張", "Scale-up 規模擴張", "Product Portfolio"],
+    m1_p1: "Vertical Integration（垂直整合，V.I.）指公司沿著價值鏈向上游或下游延伸。向上游整合稱為 backward integration，例如汽車製造商買下零組件供應商，目的是確保關鍵原料供應、提升品質控制、降低交易成本。向下游整合稱為 forward integration，例如品牌商自建通路，目的是貼近顧客、掌握終端定價權、保護品牌經驗。垂直整合提升控制力，但也提高固定成本與經營風險。",
+    m1_p2: "Horizontal Diversification（水平多角化，H.D.）與 Product Diversification（產品多角化，P.D.）指增加產品線、品牌或業務單位。公司的 Product Portfolio 等於所有 Business 的總和（Σ Business），每一個業務單位都是獨立的損益責任中心。多角化可以分散風險、共享資源、發揮綜效，但也帶來管理複雜度、資源稀釋與決策層級增加等問題。判斷多角化是否成功，關鍵在於各業務間是否存在真實的綜效（Synergy），而非只是名義上的關聯。",
+    m1_p3: "Geographic Expansion（地理擴張，G.E.）指企業跨越地理疆界，從本國市場（Domestic）擴展到區域市場（Regional），再到全球市場（Global）。地理擴張帶來更大的市場規模與規模經濟，但也面臨文化差異、法規異質、匯率風險、政治風險等挑戰。進入海外市場有出口、授權、合資、併購、綠地投資等多種模式，選擇依市場熟悉度、控制力需求、資源投入能力而定。第四向量 Scale-up 則是不改變範疇，純粹放大現有業務的產能與規模，追求規模經濟（economies of scale）與經驗曲線效益。",
+    m1_wrapup: "公司範疇的決策是一個多向量的權衡。垂直整合提升控制但增加風險；水平/產品多角化分散風險但稀釋資源；地理擴張擴大市場但增加複雜度；Scale-up 強化既有優勢但可能錯失新機會。優秀的策略家必須同時考慮這四個構面，並依據外部環境與內部能力做出最佳組合決策。",
+    m1_terms: [
+      { front: "Vertical Integration", back: "垂直整合：向上游（backward）或下游（forward）延伸，控制價值鏈。" },
+      { front: "Horizontal Diversification", back: "水平多角化：在同一價值鏈層級增加新產品線或新業務單位。" },
+      { front: "Product Portfolio", back: "產品組合：公司所有業務單位的集合，Σ Business 的總和。" },
+      { front: "Geographic Expansion", back: "地理擴張：從本國 → 區域 → 全球，跨越國界經營。" },
+      { front: "Scale-up", back: "規模擴張：不改變範疇，純粹擴大現有業務的產能與規模。" },
+      { front: "Economies of Scale", back: "規模經濟：產量增加帶來單位成本下降的效益。" }
+    ],
+    m1_q: [
+      { q: "下列哪一項屬於 Backward Vertical Integration（向上游垂直整合）？", opts: ["汽車製造商自建零組件廠", "電腦品牌商自建零售通路", "手機品牌進入歐洲市場", "速食店推出新口味"], ans: _A0, exp: "Backward integration 指向供應鏈上游延伸，自建零組件廠正是控制原料供應的典型案例。" },
+      { q: "Product Portfolio 的數學表達是什麼？", opts: ["Σ Customer", "Σ Business", "Σ Function", "Σ Region"], ans: _A1, exp: "Product Portfolio = Σ Business，代表公司所有業務單位的總和。" },
+      { q: "Scale-up 與 H.D. 的主要差異是什麼？", opts: ["Scale-up 改變範疇，H.D. 不改變", "Scale-up 不改變範疇，H.D. 增加新業務線", "兩者完全相同", "Scale-up 只用於小公司"], ans: _A1, exp: "Scale-up 是規模擴張、不改變業務種類；H.D. 則是增加新的產品線或品牌。" },
+      { q: "Geographic Expansion 從哪個順序開始較典型？", opts: ["Global → Regional → Domestic", "Regional → Global → Domestic", "Domestic → Regional → Global", "隨機選擇"], ans: _A2, exp: "典型的地理擴張順序：先本國深耕，再區域擴張，最後走向全球。" },
+      { q: "垂直整合的主要好處不包含下列哪一項？", opts: ["確保關鍵供應", "降低交易成本", "降低固定成本", "提升品質控制"], ans: _A2, exp: "垂直整合反而會提高固定成本（自建廠房、設備、人員），這是其主要缺點。" }
+    ],
+
+    // M2 Diversification & Synergy
+    m2_nav: "2. 多角化與綜效",
+    m2_title: "多角化與綜效：Related vs. Unrelated",
+    m2_overview: "多角化是公司範疇的關鍵決策之一。Related Diversification（關聯多角化）指新業務與既有業務在技術、市場、通路或資源上有共通性，能產生真實綜效；Unrelated Diversification（非關聯多角化）則跨入完全陌生的產業，綜效有限、風險高。判斷標準是「資源共享」與「能力槓桿」是否真實發生。",
+    m2_highlights: ["Related Diversification", "Unrelated Diversification", "Synergy 綜效", "Resource Sharing", "Capability Leverage", "Apple 案例"],
+    m2_p1: "Related Diversification 的核心是綜效（Synergy）——「1+1 > 2」的效應。綜效可來自多個源頭：共享 R&D 投入（一項技術可用於多個產品）、共享通路（同一銷售團隊賣多種產品）、共享品牌（品牌信任可延伸到新品類）、共享後勤（共用工廠、倉儲、IT 系統）。Apple 是關聯多角化的經典案例：iPhone、iPad、Mac、MacBook 共享 iOS/macOS 作業系統、自研晶片（M 系列、A 系列）、Apple Store 通路、Apple ID 帳號生態、AppleCare 服務體系。每一個新產品都槓桿了既有的技術、品牌與用戶基礎，邊際成本遞減而綜效遞增。",
+    m2_p2: "Unrelated Diversification 則跨入與本業無關的產業。Apple Car 計畫（內部代號 Project Titan，2014–2024）是一個耐人尋味的案例——汽車製造涉及完全不同的供應鏈、法規、安全認證、製造工藝、銷售通路與服務體系，Apple 在消費電子的優勢難以直接平移到汽車產業。經過十年研發投入後，Apple 於 2024 年正式取消 Apple Car 計畫，部分員工轉往生成式 AI 部門。這個案例提醒我們：品牌力與資金充裕並不足以保證多角化成功，真實的能力槓桿與資源共享才是關鍵。",
+    m2_p3: "判斷多角化決策時，可以用三個問題自我檢驗：第一，新業務需要的核心能力是否與既有能力相關？第二，是否真的能共享關鍵資源（技術、通路、品牌、人才）？第三，市場顧客是否有重疊或可延伸？若三個答案都是「是」，則為 Related；若都是「否」，則為 Unrelated。理論上 Related 的成功率較高，但實證研究顯示，過度關聯反而可能限制創新；適度的距離有時能帶來新觀點。關鍵不在「相關」或「不相關」的標籤，而在綜效是否真實存在。",
+    m2_wrapup: "多角化決策的核心是綜效。Apple 用 iPhone 生態系展示了關聯多角化的力量，也用 Apple Car 的取消提醒我們：跨產業的距離不能光靠財力與品牌補。真正的綜效來自共享的核心能力、共享的資源、共享的顧客洞察。在做多角化決策前，先問：我們真的能讓 1+1 > 2 嗎？",
+    m2_terms: [
+      { front: "Synergy", back: "綜效：兩個業務結合後產生的「1+1 > 2」效益，來自資源共享或能力槓桿。" },
+      { front: "Related Diversification", back: "關聯多角化：新業務與既有業務在技術/市場/通路/品牌上有共通性。" },
+      { front: "Unrelated Diversification", back: "非關聯多角化：跨入與本業無關的產業，綜效有限、風險高。" },
+      { front: "Resource Sharing", back: "資源共享：多個業務共用同一資產（R&D、通路、品牌、IT）以降低邊際成本。" },
+      { front: "Capability Leverage", back: "能力槓桿：將既有的核心能力應用到新業務以創造價值。" },
+      { front: "Project Titan", back: "Apple Car 內部代號（2014–2024）：典型的非關聯多角化失敗案例。" }
+    ],
+    m2_q: [
+      { q: "Apple iPhone 與 iPad 之間屬於哪一種多角化？", opts: ["Unrelated Diversification", "Related Diversification", "Vertical Integration", "Geographic Expansion"], ans: _A1, exp: "iPhone 與 iPad 共享 iOS、晶片、App Store 生態，屬於典型的 Related Diversification。" },
+      { q: "綜效（Synergy）的本質是什麼？", opts: ["營收加總", "1+1 > 2 效應", "成本相減", "市占率乘積"], ans: _A1, exp: "綜效的核心是 1+1 > 2，意指兩個業務結合產生額外的價值。" },
+      { q: "Apple Car 計畫最終結果如何？", opts: ["順利量產上市", "改名後重新推出", "於 2024 年取消", "賣給其他汽車品牌"], ans: _A2, exp: "Apple 於 2024 年正式取消 Apple Car 計畫（Project Titan），是非關聯多角化失敗的典型案例。" },
+      { q: "下列哪一項最不容易產生綜效？", opts: ["共享 R&D 技術", "共享銷售通路", "共享品牌信任", "純粹的財務投資"], ans: _A3, exp: "純粹的財務投資（如集團控股）只是資金挪移，難以創造真實的營運綜效。" },
+      { q: "判斷多角化決策的關鍵問題不包含？", opts: ["核心能力是否相關", "資源是否可共享", "顧客是否重疊", "辦公室是否在同一棟樓"], ans: _A3, exp: "辦公室位置不是綜效判斷標準；綜效來自能力、資源、顧客的真實共享。" }
+    ],
+
+    // M3 Integration vs Disintegration
+    m3_nav: "3. 整合與分工",
+    m3_title: "整合與分工：IDM vs. Foundry",
+    m3_overview: "Integration（整合）與 Disintegration（分工）是公司範疇的另一個重要決策——「自己做」還是「外包」？半導體產業是兩種模式並存的最佳對照：IDM 模式（如 Intel、Samsung）採取垂直整合，自研、自製、自封測；Foundry 模式（如 TSMC、ASE 日月光）採取垂直分工，專注於價值鏈的某一段，把其他環節留給合作夥伴。",
+    m3_highlights: ["IDM Model", "Foundry 晶圓代工", "OSAT 封測代工", "Advanced Packaging", "CoWoS", "Disintegration"],
+    m3_p1: "IDM（Integrated Device Manufacturer，整合元件製造商）是半導體業傳統的垂直整合模式。一家 IDM 公司同時負責晶片設計、晶圓製造、封裝測試三大環節。Intel 是 IDM 的代表，從 x86 架構設計到 14nm/10nm 製程，再到自有封裝技術，全部一條龍。Samsung 半導體部門也是 IDM，同時供應記憶體（DRAM、NAND）與邏輯晶片，並擁有自己的代工服務。IDM 的優勢是技術整合度高、製程與設計可同步精進、IP 保護完整；劣勢則是資本支出龐大、技術升級壓力大、彈性較低。當摩爾定律放緩、製程節點越來越複雜時，IDM 模式的成本壓力與技術風險都在快速上升。",
+    m3_p2: "Foundry 模式是垂直分工的極致。TSMC（台積電）開創了「純晶圓代工」商業模式——專注於為其他無廠半導體公司（fabless，如 NVIDIA、AMD、Qualcomm、Apple）製造晶片。這個分工讓設計與製造各自專注，兩端都能持續精進。TSMC 不與客戶競爭，因此客戶願意把最先進的設計交給它生產。在 7nm、5nm、3nm 製程上，TSMC 已成為全球無可替代的代工夥伴。封測（OSAT，Outsourced Semiconductor Assembly and Test）則由 ASE 日月光、Amkor 等專業廠商承擔。隨著先進封裝（Advanced Packaging）成為性能突破的關鍵，TSMC 也擴展了 CoWoS（Chip-on-Wafer-on-Substrate）等先進封裝服務，與 OSAT 形成新的競合關係。",
+    m3_p3: "Integration vs. Disintegration 的決策本質是「交易成本」與「規模經濟」的權衡。當交易成本高（市場上找不到可信賴的供應商、品質難以監督、技術機密外洩風險高）時，整合（自製）較有利；當規模經濟顯著（外部供應商因服務多個客戶而成本更低、技術更專精）時，分工（外包）較有利。半導體業的演進正是從 IDM 主導，逐步轉向 Foundry 為主——因為單一公司已無法承擔最先進製程的全部資本支出與技術風險。Intel 近年也宣布開放代工服務（IFS，Intel Foundry Services），代表 IDM 與 Foundry 的界線正在模糊。這個結構性轉變反映了現代產業治理的深層邏輯：當技術複雜度超過任何單一公司的內部能力時，分工合作就成為必然選擇。",
+    m3_wrapup: "整合與分工不是「對或錯」的二元選擇，而是「在什麼情境下選擇什麼」的策略判斷。IDM 在垂直協同價值高時佔優，Foundry 在規模專業化價值高時勝出。半導體業的演進告訴我們：技術複雜度上升時，垂直分工往往是必然趨勢；但當分工帶來協調成本時，新形態的整合（如 TSMC 切入先進封裝）又會出現。",
+    m3_terms: [
+      { front: "IDM", back: "Integrated Device Manufacturer：整合元件製造商，垂直整合設計+製造+封測。" },
+      { front: "Foundry", back: "晶圓代工：專注於為他人製造晶片，不做自有產品設計。" },
+      { front: "OSAT", back: "Outsourced Semiconductor Assembly and Test：外包封測服務。" },
+      { front: "Fabless", back: "無廠半導體公司：只做設計，不做製造（如 NVIDIA, Qualcomm）。" },
+      { front: "Advanced Packaging", back: "先進封裝：透過 2.5D/3D 封裝技術突破單晶片性能極限。" },
+      { front: "CoWoS", back: "TSMC 的 Chip-on-Wafer-on-Substrate 先進封裝技術，用於 AI 晶片。" }
+    ],
+    m3_q: [
+      { q: "TSMC 採用哪種商業模式？", opts: ["IDM Model", "Pure Foundry", "Fabless", "OSAT"], ans: _A1, exp: "TSMC 是純晶圓代工（Pure Foundry），不做自有產品設計，專注為他人製造。" },
+      { q: "下列哪一家公司屬於 Fabless？", opts: ["TSMC", "Intel", "NVIDIA", "ASE"], ans: _A2, exp: "NVIDIA 只做晶片設計，不做製造，是典型的 Fabless 公司。" },
+      { q: "CoWoS 是什麼？", opts: ["新製程節點", "TSMC 的先進封裝技術", "一種記憶體規格", "晶片設計工具"], ans: _A1, exp: "CoWoS（Chip-on-Wafer-on-Substrate）是 TSMC 開發的先進封裝技術，廣泛用於 AI 晶片。" },
+      { q: "IDM 模式的主要劣勢是？", opts: ["技術整合度差", "資本支出龐大、彈性低", "無法保護 IP", "員工太少"], ans: _A1, exp: "IDM 需要同時投資設計、製造、封測，資本支出極高，彈性也較低。" },
+      { q: "選擇 Integration vs. Disintegration 的關鍵權衡是？", opts: ["公司規模大小", "交易成本 vs. 規模經濟", "員工人數", "股價高低"], ans: _A1, exp: "本質上是 transaction cost vs. economies of scale 的權衡——交易成本高則整合，規模經濟強則分工。" }
+    ],
+
+    // M4 Governance Modes
+    m4_nav: "4. 治理光譜五階段",
+    m4_title: "治理光譜：從市場到階層",
+    m4_overview: "公司與外部夥伴的交易可以用「治理光譜」（Governance Spectrum）來理解——從最市場化的現貨交易（Spot Market），到最階層化的併購（M&A），中間經過長期合約、策略聯盟、合資三種混合形態。每一階段在控制力、彈性、承諾深度、資源整合度上都有所不同。",
+    m4_highlights: ["Spot Market", "Long-term Agreement", "Strategic Alliance", "Non-Equity Alliance", "Joint Venture (JV)", "Market vs. Hierarchy"],
+    m4_p1: "治理光譜的左端是 Market（市場），右端是 Hierarchy（科層）。Market 治理依賴價格訊號與契約執行，彈性最高但控制力最低；Hierarchy 治理依賴內部命令與整合管理，控制力最高但彈性最低。在這兩極之間，存在多種「混合治理」形態，每一種都在控制力與彈性之間取得不同的平衡點。光譜的位置選擇取決於三個關鍵因素：資產特定性（Asset Specificity，越特定越需要保護）、交易頻率（Frequency，越頻繁越需要長期關係）、不確定性（Uncertainty，越不確定越需要彈性條款）。",
+    m4_p2: "第一階是 Spot Market Transaction（現貨交易）：一次性買賣，價格由市場決定，不需長期承諾，例如商品市場、零售採購。第二階是 Long-term Agreement（長期合約）：多年期的契約承諾，鎖定價格、數量或品質，例如汽車廠與零組件供應商簽訂三至五年的供應協議。第三階是 Strategic Alliance（策略聯盟），又分兩種：Non-Equity Alliance（非股權聯盟）透過合作協議、技術授權、共同行銷等方式合作；Equity-based Alliance（股權聯盟）則涉及交叉持股或少數股權投資。航空業的三大聯盟是非股權聯盟的經典範例：Star Alliance（星空聯盟，長榮 EVA Air 為會員）、SkyTeam（天合聯盟，華航 China Airlines）、Oneworld（寰宇一家，星宇 Starlux）——成員航空透過聯盟共享航網、里程互通、貴賓室共用，但仍各自獨立經營。",
+    m4_p3: "第四階是 Joint Venture（JV，合資公司）：兩家以上的公司共同出資、共同經營、共享利潤與風險的獨立法人。JASM（Japan Advanced Semiconductor Manufacturing）是 TSMC 與 Sony、Denso 在日本熊本合資設立的晶圓廠，三方各自貢獻技術、資金與在地連結，組成一個獨立運作的新公司。第五階是 M&A（Merger & Acquisition，併購）：透過 100% 收購將外部公司納入內部治理，是最深度的整合。TSMC Arizona 廠是綠地投資（Greenfield），ESMC 是與 Bosch、NXP、Infineon 在德國的合資（JV）——同一家公司在不同國家採用不同治理模式，正是策略多元性的展現。理解這個光譜的價值在於：選擇治理模式不是「越整合越好」或「越市場越好」，而是依交易特性選擇最適合的位置。",
+    m4_wrapup: "治理光譜提供了一個系統化的思考架構。市場交易簡單彈性，適合通用商品；長期合約穩定可預期，適合策略採購；策略聯盟既合作又獨立，適合互補性強的夥伴；合資公司共建共擔，適合進入新市場或新技術；併購則是完全內部化，適合需要絕對控制的核心業務。優秀的策略家不執著於某一種模式，而是依交易性質靈活配置。",
+    m4_terms: [
+      { front: "Governance Spectrum", back: "治理光譜：從 Market 到 Hierarchy 的連續光譜，描述交易治理的不同程度。" },
+      { front: "Spot Market", back: "現貨交易：一次性買賣，價格決定一切，無長期承諾。" },
+      { front: "Long-term Agreement", back: "長期合約：多年期契約，鎖定價格/數量/品質。" },
+      { front: "Non-Equity Alliance", back: "非股權聯盟：透過合作協議合作，不涉及股權，如三大航空聯盟。" },
+      { front: "Equity-based Alliance", back: "股權聯盟：透過交叉持股或少數股權投資建立深度合作。" },
+      { front: "Joint Venture", back: "合資公司：兩家以上公司共同出資成立的獨立法人，如 JASM。" }
+    ],
+    m4_q: [
+      { q: "Star Alliance（星空聯盟）的長榮航空案例屬於哪一階？", opts: ["Spot Market", "Long-term Agreement", "Non-Equity Strategic Alliance", "M&A"], ans: _A2, exp: "三大航空聯盟（Star Alliance, SkyTeam, Oneworld）是典型的 Non-Equity Strategic Alliance，成員航空仍各自獨立。" },
+      { q: "JASM 是 TSMC 與哪幾家公司在日本熊本的合資案？", opts: ["Toyota & Honda", "Sony & Denso", "Hitachi & Mitsubishi", "Panasonic & Sharp"], ans: _A1, exp: "JASM 是 TSMC、Sony、Denso 三方合資的日本熊本晶圓廠。" },
+      { q: "治理光譜的兩端分別是？", opts: ["大公司 vs. 小公司", "市場 vs. 階層", "上游 vs. 下游", "國內 vs. 國外"], ans: _A1, exp: "治理光譜從 Market（市場交易）延伸到 Hierarchy（科層內部）。" },
+      { q: "選擇治理模式的關鍵因素不包含？", opts: ["資產特定性", "交易頻率", "不確定性", "公司辦公室裝潢"], ans: _A3, exp: "Transaction Cost Economics 的三大決定因素是 asset specificity、frequency、uncertainty。" },
+      { q: "下列哪一種治理模式控制力最高？", opts: ["Spot Market", "Long-term Agreement", "JV", "M&A"], ans: _A3, exp: "M&A 將外部公司 100% 納入內部治理，控制力最高，但彈性最低。" }
+    ],
+
+    // M5 M&A Deep Dive
+    m5_nav: "5. 併購深度解析",
+    m5_title: "併購（M&A）深度解析",
+    m5_overview: "M&A（Merger & Acquisition）是企業外部成長最重要的工具之一。Merger（合併）與 Acquisition（收購）在法律與會計上有所不同，但在實務上常合稱「併購」。Hostile Takeover（敵意併購）則是不獲目標公司同意的強制收購。每一樁併購都會經歷 Pre-M&A、During-M&A、Post-M&A 三個階段，每一階段都有不同的關鍵任務與失敗風險。",
+    m5_highlights: ["Merger 合併", "Acquisition 收購", "Hostile Takeover 敵意併購", "Pre-M&A", "During-M&A", "Post-M&A Integration"],
+    m5_p1: "Merger（合併）與 Acquisition（收購）的差異在於交易結構與法律地位。Merger 是兩家公司合而為一，可能是 consolidate（A+B → C，原公司都消失，成立新公司）或 absorb（A 吸收 B，B 消失成為 A 的事業部）。Acquisition 則是 A 公司透過 share/stock transaction 取得 B 公司的控制權，B 公司仍存在但成為 A 的子公司（subsidiary），A 為母公司（parent）。多數實務上的「併購」其實是 Acquisition，但統計與媒體常使用 M&A 一詞涵蓋兩者。",
+    m5_p2: "Hostile Takeover（敵意併購）是收購方未經目標公司董事會同意，直接向股東公開收購（tender offer）的強制收購行為。對抗敵意併購有多種防禦工具：毒丸計畫（poison pill，讓敵意買方持股越多越虧）、白衣騎士（white knight，找友善買家接手）、金降落傘（golden parachute，提高管理層被解雇的補償）、皇冠寶石（crown jewel defense，賣掉最值錢的資產）。實務上敵意併購相對少見，因為多數收購方寧可協商以確保 post-merger 整合順利。",
+    m5_p3: "M&A 的三階段時間軸：Pre-M&A 階段包含策略目標訂定、目標公司搜尋、初步接觸、保密協議、盡職調查（Due Diligence，財務/法務/技術/商業/HR 全方位審查）、估值與定價。Due Diligence 是失敗風險最高的環節——許多併購在這階段才發現目標公司有未揭露的負債、技術瑕疵或文化衝突。During-M&A 階段則是談判、簽約、監管機關審批（反托拉斯、外資審查）、交易執行與資金交付。Post-M&A 階段是整合期（Post-Merger Integration, PMI），包含組織整合、系統整合、文化融合、人員留任、客戶溝通、品牌策略調整。研究顯示，70% 以上的併購失敗發生在 Post-M&A 階段——文化衝突、關鍵人才流失、整合執行不力是三大主因。成功的併購需要「買得對」（Pre-M&A 選對標的、定對價格）、「談得好」（During-M&A 結構設計與條款保護）、「整合得好」（Post-M&A 跨組織協作）三者兼備，缺一不可。",
+    m5_wrapup: "併購不是「簽完約就成功」的交易，而是一段三幕劇。Pre-M&A 決定方向，During-M&A 決定條件，Post-M&A 決定價值。多數失敗的併購不是「買錯了」，而是「整合搞砸了」。記住：完成交易只是開始，創造綜效才是真正的考驗。",
+    m5_terms: [
+      { front: "Merger", back: "合併：兩家公司結合為一（consolidate 或 absorb）。" },
+      { front: "Acquisition", back: "收購：A 公司取得 B 公司控制權，B 成為 A 的子公司。" },
+      { front: "Hostile Takeover", back: "敵意併購：未經目標公司董事會同意的強制收購。" },
+      { front: "Due Diligence", back: "盡職調查：對目標公司的全方位審查（財務/法務/技術/商業/HR）。" },
+      { front: "PMI", back: "Post-Merger Integration：併購後整合，包含組織、系統、文化、人員的融合。" },
+      { front: "Tender Offer", back: "公開收購：直接向股東出價購買股份的程序，常用於敵意併購。" }
+    ],
+    m5_q: [
+      { q: "Acquisition（收購）後，被收購方的法律地位變成什麼？", opts: ["消失", "成為 parent", "成為 subsidiary", "獨立上市"], ans: _A2, exp: "Acquisition 後，被收購公司（target）成為收購方（acquirer/parent）的子公司（subsidiary）。" },
+      { q: "Due Diligence 主要在哪個階段進行？", opts: ["Pre-M&A", "During-M&A", "Post-M&A", "M&A 後三年"], ans: _A0, exp: "Due Diligence（盡職調查）是 Pre-M&A 階段的核心環節，用以評估目標公司的真實價值與風險。" },
+      { q: "M&A 失敗的主因多發生在哪個階段？", opts: ["Pre-M&A", "During-M&A", "Post-M&A", "上市後"], ans: _A2, exp: "研究顯示，70% 以上的併購失敗發生在 Post-M&A 整合階段，主因是文化衝突與整合執行不力。" },
+      { q: "下列哪一項是防禦 Hostile Takeover 的工具？", opts: ["Tender Offer", "Poison Pill", "Due Diligence", "Synergy"], ans: _A1, exp: "Poison Pill（毒丸計畫）是讓敵意買方持股越多越虧的反併購機制，是經典的防禦工具。" },
+      { q: "Merger 中的 consolidate 與 absorb 差異是？", opts: ["金額不同", "consolidate 兩家都消失成立新公司；absorb 一家吸收另一家", "consolidate 較大；absorb 較小", "兩者完全相同"], ans: _A1, exp: "Consolidate 是 A+B→C（兩家都消失）；Absorb 是 A 吸收 B（B 消失成為 A 的部門）。" }
+    ],
+
+    // M6 Divestitures
+    m6_nav: "6. 撤資與重組",
+    m6_title: "撤資與重組：Carve-out / Spin-off / Split-off",
+    m6_overview: "Divestiture（撤資）是公司範疇縮減的工具——將某個業務單位或子公司從母公司分離出去。撤資不必然是失敗的訊號，反而常是策略再聚焦（refocusing）的積極行動。三種主要撤資模式 Carve-out、Spin-off、Split-off 在 cashflow（現金流）與 shares（股權）兩個構面上有不同的設計，產生不同的稅務與控制效果。",
+    m6_highlights: ["Carve-out 分拆出售", "Spin-off 分割", "Split-off 分離", "Cashflow vs. Shares", "Refocusing", "Restructuring"],
+    m6_p1: "Carve-out（分拆出售）是將子公司部分股份首次公開發行（IPO）給外部投資人，母公司通常保留多數股權繼續控制。Carve-out 的特徵是「cashflow in, shares partial」——母公司透過 IPO 取得現金（cashflow），同時保留對子公司的部分控制（shares partial）。這種模式適合：子公司已有獨立營運能力與市場價值、母公司希望變現部分股權但不完全放手、子公司業務性質與母公司差異漸大但仍有策略價值。歷史案例如 GM 將汽車金融服務 GMAC 進行 Carve-out。",
+    m6_p2: "Spin-off（分割）是將子公司股份按比例分配給母公司現有股東，子公司因此成為獨立的上市公司，母公司不再持有股權。Spin-off 的特徵是「no cashflow, pure share distribution」——沒有現金交易，純粹是股權重組。母公司股東一夜之間成為兩家公司的股東。這種模式適合：子公司與母公司的策略方向差異過大、資本市場給予獨立評價可創造價值（unlock value）、母公司希望聚焦核心業務。經典案例如 eBay 將 PayPal 進行 Spin-off（2015 年），讓兩家公司各自追求最佳成長路徑。",
+    m6_p3: "Split-off（分離）是讓母公司股東選擇用手中的母公司股票交換子公司股票——這是 share exchange（股權交換）而非分配。Split-off 的特徵是「shares exchanged, no cashflow」——同樣沒有現金，但股東是「主動選擇」要當哪一家的股東，而不是「被動接受」兩家都持有。Split-off 通常用於：母公司希望降低資本額（透過回收母公司股票）、不同股東群有不同投資偏好、稅務考量（在某些司法管轄區享有特殊稅務待遇）。撤資決策的關鍵構面有兩個：母公司是否需要現金（決定 Carve-out vs. Spin-off/Split-off）、子公司獨立後是否仍需與母公司策略整合（決定是否完全脫離）。每一種模式都對應不同的策略意圖與資本市場訊號。",
+    m6_wrapup: "撤資不是衰退，是再聚焦。Carve-out 把錢拿回來，Spin-off 讓股東各自選擇，Split-off 讓股東主動配置。三種模式的差異在於 cashflow 與 shares 的不同組合——記住這兩個構面，就能在實務中辨識任何撤資設計。公司範疇的擴張與收縮，本質上都是策略選擇的展現。",
+    m6_terms: [
+      { front: "Divestiture", back: "撤資：將業務單位或子公司從母公司分離出去的統稱。" },
+      { front: "Carve-out", back: "分拆出售：子公司部分 IPO，母公司保留控制權。cashflow in, shares partial。" },
+      { front: "Spin-off", back: "分割：子公司股份按比例分給母公司股東，無現金交易。" },
+      { front: "Split-off", back: "分離：母公司股東以母公司股票交換子公司股票（share exchange）。" },
+      { front: "Refocusing", back: "再聚焦：透過撤資將資源回流到核心業務，提升整體策略一致性。" },
+      { front: "Unlock Value", back: "釋放價值：將子公司獨立後，資本市場給予獨立評價可能高於母公司隱含估值。" }
+    ],
+    m6_q: [
+      { q: "Spin-off 的核心特徵是？", opts: ["大量現金流入", "純粹股權分配，無現金交易", "母公司被併購", "敵意收購"], ans: _A1, exp: "Spin-off 是 pure share distribution，沒有現金交易，子公司股份按比例分給母公司股東。" },
+      { q: "Carve-out 與 Spin-off 的主要差異？", opts: ["Carve-out 有現金流入，Spin-off 沒有", "Spin-off 必然失敗", "Carve-out 是敵意併購", "兩者完全相同"], ans: _A0, exp: "Carve-out 透過 IPO 取得現金（cashflow in），Spin-off 則是純粹股權分配（no cashflow）。" },
+      { q: "Split-off 中股東的角色是？", opts: ["被動接受兩家股票", "主動選擇用母公司股票交換子公司股票", "失去所有股權", "強制持有兩家股票"], ans: _A1, exp: "Split-off 是 share exchange，股東主動選擇要當母公司或子公司的股東。" },
+      { q: "eBay 將 PayPal 在 2015 年採取哪種撤資模式？", opts: ["Carve-out", "Spin-off", "Split-off", "Hostile Takeover"], ans: _A1, exp: "eBay 於 2015 年將 PayPal 進行 Spin-off，讓兩家公司各自上市追求最佳成長路徑。" },
+      { q: "撤資決策的關鍵構面是？", opts: ["公司規模與員工人數", "Cashflow 與 Shares 的組合", "上市時間長短", "創辦人國籍"], ans: _A1, exp: "三種撤資模式的差異本質就在 cashflow 與 shares 的不同組合。" }
+    ],
+
+    // Lab
+    mlab_nav: "7. 互動實驗室",
+    mlab_title: "互動實驗室",
+    mlab_desc: "透過四個互動小工具，把本週理論應用到具體決策情境。每個 Lab 都是獨立的決策模擬器，可反覆嘗試以加深理解。",
+    mlab_labs: [
+      { title: "成長向量決策器", desc: "輸入企業現況（產業飽和度、垂直機會、地理覆蓋），系統推薦最適合的成長向量（V.I. / H.D. / G.E. / Scale-up）。" },
+      { title: "綜效評估器", desc: "輸入新業務與既有業務的五個共通構面（技術、品牌、通路、顧客、營運），計算 Synergy Score 並判斷 Related vs. Unrelated。" },
+      { title: "治理光譜選擇器", desc: "輸入交易特性（資產特定性、頻率、不確定性），系統推薦最適合的治理模式（Spot / Long-term / Alliance / JV / M&A）。" },
+      { title: "撤資模式模擬器", desc: "輸入母公司需求（是否需要現金、是否需保留控制、股東偏好），系統推薦 Carve-out / Spin-off / Split-off 的最適選擇。" }
+    ],
+
+    // Resources
+    mres_nav: "8. 外部學習資源",
+    mres_title: "外部學習資源",
+    mres_desc: "本週主題的延伸閱讀與案例庫，涵蓋學術期刊、業界研究、新聞報導與影音資源。",
+
+    // Footer
+    date: "Version 2026.05.11",
+    copyright: "For Educational Use Only",
+    architect_label: "Architect:",
+    architect_name: "Prof. Shihmin Lo",
+    architect_url: "https://www.ibs.ncnu.edu.tw/index.php/faculty/tenured-professor/299-smlo"
+  },
+  en: {
+    brand: "SMMC",
+    title: "W12 · Corporate Scope & Transactions",
+    subtitle: "Growth, Governance, and Restructuring",
+    nav_modules: "Modules", nav_prev: "Previous", nav_next: "Next", nav_home: "Home",
+    key_terms: "Key Terms", flip_prompt: "Click to flip",
+    flip_status: "Read {read} / Shown {shown} / Total {total}",
+    flip_next: "Next", flip_retry: "Restart",
+    audio_read: "Audio Tour",
+    quiz_title: "Module Quiz",
+    quiz_status: "Correct {correct} / Answered {answered} / Total {total}",
+    quiz_next: "Next", quiz_retry: "Retry",
+    submit: "Submit Answer",
+    score: "Score", correct: "Correct", incorrect: "Incorrect", explanation: "Explanation",
+    overview_label: "Overview",
+    highlights_label: "Highlights",
+    deep_dive_label: "Deep Dive",
+    wrapup_label: "Wrap-up",
+
+    // Analytics
+    analytics_title: "Learning Analytics",
+    analytics_desc: "This dashboard tracks your time, clicks, flashcard usage, and quiz performance for each module. It also provides weak-point analysis and review recommendations. Data is stored locally in your browser and can be exported as CSV for learning records.",
+    analytics_form_title: "Basic Information",
+    analytics_group: "Group", analytics_group_select: "Select", analytics_dept: "Dept.",
+    analytics_dept_ph: "e.g. IBS3",
+    analytics_id: "Student ID", analytics_id_ph: "e.g. 113212599",
+    analytics_name_en: "English Name", analytics_name_en_ph: "e.g. Shihmin Lo",
+    analytics_name_zh: "Chinese Name", analytics_name_zh_ph: "e.g. 王阿吉",
+    analytics_export_csv: "Export CSV Log",
+    analytics_fill_required: "Please fill in all fields to enable export",
+    analytics_refresh_prompt: "Refresh saved records?",
+    group_options: ["G1","G2","G3","G4","G5","G6","G7","G8","G9","G10","G11","G12","Others"],
+    analytics_total_time: "Total Time", analytics_total_clicks: "Total Clicks",
+    analytics_overall_acc: "Overall Quiz Accuracy",
+    analytics_card_usage: "Flashcard Usage",
+    analytics_module: "Module", analytics_time: "Time",
+    analytics_clicks: "Clicks", analytics_acc: "Accuracy",
+    analytics_correct_ans_total: "Correct / Answered / Total",
+    analytics_cards_read_total: "Read / Total",
+    analytics_no_data: "Not tested", analytics_sec: "s", analytics_times: "x",
+    analytics_progress_title: "Overall Progress",
+    analytics_progress_visited: "Visited",
+    analytics_progress_not_visited: "Not visited",
+    analytics_progress_quiz_done: "Quiz done",
+    analytics_wp_title: "Weak Points & Review Suggestions",
+    analytics_wp_incorrect: "Incorrect questions:",
+    analytics_wp_goto: "→ Review this module",
+    analytics_wp_allpass: "All tested modules above 75% accuracy. Excellent!",
+    analytics_wp_saved: "💾 Records auto-saved in browser",
+    analytics_wp_clear: "🗑 Clear Records",
+    analytics_wp_clear_confirm: "Clear all learning records? This cannot be undone.",
+    analytics_wp_tts_intro: "Here is your weak-point analysis.",
+    analytics_wp_tts_module: "Module: {name}, accuracy {acc}%. Review recommended.",
+    analytics_wp_tts_allpass: "Congratulations! All tested modules above 75% accuracy.",
+
+    // M0
+    m0_nav: "0. Executive Summary",
+    m0_title: "Corporate Scope & Transactions: Growth, Governance, and Restructuring",
+    m0_intro: "This week extends our W11 framework of strategic hierarchy into the core questions of how firms grow, govern transactions, and restructure. We address three central questions. First, what businesses should a corporation operate in? This involves scope decisions along three growth vectors—vertical integration (V.I.), horizontal/product diversification (H.D./P.D.), and geographic expansion (G.E.)—plus the critical judgment of synergy: related versus unrelated diversification. Second, how should a corporation govern external transactions? We trace the governance spectrum from market to hierarchy, examining five modes: spot market transactions, long-term agreements, strategic alliances, joint ventures, and mergers and acquisitions. Third, when growing externally or restructuring, which mode is most appropriate? We compare organic growth (Greenfield), M&A, and divestitures (Carve-out, Spin-off, Split-off). Throughout the week we anchor concepts in real cases: TSMC's global footprint, the semiconductor industry's IDM versus foundry models, Apple's diversification patterns, and the three global airline alliances. The aim is a complete view from strategy formulation to execution.",
+    m0_why: "Why Corporate Scope and Transaction Modes Matter",
+    m0_why_desc: "Strategy is not only about \"what to do\" but also about \"where, with whom, and how.\" Scope decisions define the boundaries of the firm; transaction modes determine how resources flow; and restructuring decisions shape how the firm evolves. Mastering these three dimensions is essential for finding the optimal growth path in today's fast-changing global competition.",
+    m0_modules: [
+      { num: "01", title: "Corporate Scope & Three Vectors", desc: "V.I., H.D./P.D., G.E. as three growth vectors, plus Scale-up — mapping the 3D coordinates of corporate growth." },
+      { num: "02", title: "Diversification & Synergy", desc: "Related vs. Unrelated Diversification, with Apple iPhone ecosystem vs. Apple Car as contrasting cases." },
+      { num: "03", title: "Integration vs. Disintegration", desc: "IDM Model vs. Foundry + OSAT — using Intel/Samsung vs. TSMC/ASE to decode the semiconductor industry's structural evolution." },
+      { num: "04", title: "Governance Spectrum (5 Stages)", desc: "Spot Market → Long-term → Strategic Alliance → JV → M&A, featuring the three airline alliances and the JASM joint venture." },
+      { num: "05", title: "M&A Deep Dive", desc: "Merger, Acquisition, Hostile Takeover, plus the Pre/During/Post M&A three-stage process." },
+      { num: "06", title: "Divestitures & Restructuring", desc: "Carve-out, Spin-off, Split-off — decoded through the cashflow vs. shares dimensions." }
+    ],
+    m0_stats: [
+      { val: "3", label: "Growth Vectors" },
+      { val: "5", label: "Governance Modes" },
+      { val: "3+3", label: "Growth + Exit Modes" },
+      { val: "10+", label: "Real Cases" }
+    ],
+    m0_start: "Start Learning →",
+
+    // M1
+    m1_nav: "1. Corporate Scope & 3 Vectors",
+    m1_title: "Corporate Scope and the Three Growth Vectors",
+    m1_overview: "Corporate Scope answers the fundamental question: what businesses should we be in? Scope can expand along three orthogonal vectors: vertical integration (extending up- or downstream), horizontal/product diversification (adding product lines or brands), and geographic expansion (crossing borders). A fourth option, Scale-up, expands size without changing scope.",
+    m1_highlights: ["V.I.", "H.D.", "P.D.", "G.E.", "Scale-up", "Product Portfolio"],
+    m1_p1: "Vertical Integration (V.I.) means extending up or down the value chain. Backward integration—such as an automaker acquiring a parts supplier—secures critical inputs, improves quality control, and reduces transaction costs. Forward integration—such as a brand building its own retail channels—brings the firm closer to customers, captures pricing power, and protects brand experience. Vertical integration increases control but also raises fixed costs and operational risk.",
+    m1_p2: "Horizontal Diversification (H.D.) and Product Diversification (P.D.) add product lines, brands, or business units. A firm's Product Portfolio is the sum of all its Businesses (Σ Business), with each unit a separate P&L center. Diversification spreads risk, shares resources, and creates synergies—but also adds management complexity, dilutes resources, and lengthens decision chains. The key test of successful diversification is whether real synergies exist between businesses, not merely nominal connections.",
+    m1_p3: "Geographic Expansion (G.E.) crosses geographic boundaries, moving from domestic to regional to global markets. G.E. unlocks larger markets and scale economies, but introduces cultural differences, regulatory heterogeneity, currency risk, and political risk. Entry modes include exports, licensing, joint ventures, acquisitions, and greenfield investments, chosen based on market familiarity, required control, and resource commitments. The fourth vector, Scale-up, simply enlarges existing operations without changing scope, pursuing economies of scale and experience curve effects.",
+    m1_wrapup: "Scope decisions are a multi-vector trade-off. Vertical integration increases control but adds risk; horizontal/product diversification spreads risk but dilutes resources; geographic expansion enlarges markets but adds complexity; Scale-up strengthens current advantage but may miss new opportunities. Effective strategists weigh all four dimensions and combine them based on external context and internal capability.",
+    m1_terms: [
+      { front: "Vertical Integration", back: "Extending upstream (backward) or downstream (forward) to control the value chain." },
+      { front: "Horizontal Diversification", back: "Adding new product lines or business units at the same value-chain stage." },
+      { front: "Product Portfolio", back: "The full set of business units a firm operates: Σ Business." },
+      { front: "Geographic Expansion", back: "Crossing geographic boundaries: Domestic → Regional → Global." },
+      { front: "Scale-up", back: "Expanding existing operations without changing scope to capture scale economies." },
+      { front: "Economies of Scale", back: "Unit cost reduction as production volume increases." }
+    ],
+    m1_q: [
+      { q: "Which of the following is Backward Vertical Integration?", opts: ["An automaker builds its own parts factory", "A PC brand opens retail stores", "A phone brand enters Europe", "A fast-food chain launches new flavors"], ans: _A0, exp: "Backward integration extends upstream; an automaker building its own parts factory is the classic example." },
+      { q: "How is Product Portfolio mathematically expressed?", opts: ["Σ Customer", "Σ Business", "Σ Function", "Σ Region"], ans: _A1, exp: "Product Portfolio = Σ Business — the sum of all business units within the firm." },
+      { q: "What is the key difference between Scale-up and H.D.?", opts: ["Scale-up changes scope, H.D. does not", "Scale-up does not change scope; H.D. adds new business lines", "They are identical", "Scale-up is only for small firms"], ans: _A1, exp: "Scale-up expands size without changing scope; H.D. adds new product lines or brands." },
+      { q: "What is the typical sequence of Geographic Expansion?", opts: ["Global → Regional → Domestic", "Regional → Global → Domestic", "Domestic → Regional → Global", "Random"], ans: _A2, exp: "The classic sequence: secure the home market first, then regional, then global." },
+      { q: "Which is NOT a benefit of vertical integration?", opts: ["Secured supply", "Reduced transaction cost", "Lower fixed cost", "Improved quality control"], ans: _A2, exp: "Vertical integration actually raises fixed costs (plants, equipment, staff)—this is its main drawback." }
+    ],
+
+    // M2
+    m2_nav: "2. Diversification & Synergy",
+    m2_title: "Diversification and Synergy: Related vs. Unrelated",
+    m2_overview: "Diversification is a key scope decision. Related Diversification means new businesses share technology, markets, channels, or resources with existing operations and can generate real synergies. Unrelated Diversification enters unrelated industries with limited synergy and higher risk. The test is whether genuine resource sharing and capability leverage actually occur.",
+    m2_highlights: ["Related Diversification", "Unrelated Diversification", "Synergy", "Resource Sharing", "Capability Leverage", "Apple Case"],
+    m2_p1: "Related Diversification is driven by synergy — the \"1+1 > 2\" effect. Synergy comes from many sources: shared R&D (one technology serves multiple products), shared channels (one sales force sells multiple products), shared brand (brand trust extends to new categories), shared back-office (common factories, warehouses, IT). Apple is the textbook example of related diversification: iPhone, iPad, Mac, and MacBook share iOS/macOS, in-house silicon (M-series, A-series), Apple Store distribution, the Apple ID ecosystem, and AppleCare. Each new product leverages existing technology, brand, and user base, so marginal cost decreases while synergy compounds.",
+    m2_p2: "Unrelated Diversification enters industries with no direct connection to the core business. Apple Car (code-named Project Titan, 2014–2024) is a telling case—automotive manufacturing involves completely different supply chains, regulations, safety certifications, manufacturing processes, sales channels, and service systems. Apple's strengths in consumer electronics did not translate directly to the auto industry. After a decade of R&D investment, Apple officially cancelled the Apple Car project in 2024, redirecting employees to the generative AI division. This reminds us: brand strength and deep pockets are not enough; real capability leverage and resource sharing are what matter.",
+    m2_p3: "Three diagnostic questions help evaluate diversification decisions: First, are the core capabilities required by the new business related to existing capabilities? Second, can we truly share key resources (technology, channels, brand, talent)? Third, do customer markets overlap or extend? If all answers are \"yes,\" it is Related; if all are \"no,\" Unrelated. In theory Related has higher success rates, but empirical studies show that excessive relatedness can limit innovation; moderate distance sometimes brings new perspectives. The point is not the label \"related\" or \"unrelated,\" but whether synergy genuinely exists.",
+    m2_wrapup: "Synergy is the heart of diversification. Apple shows its power through the iPhone ecosystem and reminds us, via Apple Car's cancellation, that distance across industries cannot be bridged by capital and brand alone. Real synergy comes from shared core capabilities, shared resources, and shared customer insight. Before diversifying, ask: can we truly make 1+1 > 2?",
+    m2_terms: [
+      { front: "Synergy", back: "The \"1+1 > 2\" benefit from combining two businesses, via resource sharing or capability leverage." },
+      { front: "Related Diversification", back: "New businesses share technology, market, channel, or brand with existing operations." },
+      { front: "Unrelated Diversification", back: "Entering industries unrelated to the core business; synergy limited, risk high." },
+      { front: "Resource Sharing", back: "Multiple businesses use the same asset (R&D, channel, brand, IT) to lower marginal cost." },
+      { front: "Capability Leverage", back: "Applying existing core capabilities to new businesses to create value." },
+      { front: "Project Titan", back: "Apple Car's internal codename (2014–2024): a classic unrelated diversification case." }
+    ],
+    m2_q: [
+      { q: "Apple iPhone and iPad represent which type of diversification?", opts: ["Unrelated Diversification", "Related Diversification", "Vertical Integration", "Geographic Expansion"], ans: _A1, exp: "iPhone and iPad share iOS, silicon, and App Store ecosystem — a textbook Related Diversification." },
+      { q: "What is the essence of synergy?", opts: ["Revenue summation", "1+1 > 2 effect", "Cost subtraction", "Market share multiplication"], ans: _A1, exp: "Synergy's core is the 1+1 > 2 principle: two businesses combined create extra value." },
+      { q: "What ultimately happened to Apple Car?", opts: ["Successfully launched", "Renamed and re-released", "Cancelled in 2024", "Sold to another automaker"], ans: _A2, exp: "Apple officially cancelled the Apple Car project (Project Titan) in 2024 — a textbook unrelated diversification failure." },
+      { q: "Which is LEAST likely to generate genuine synergy?", opts: ["Shared R&D", "Shared sales channel", "Shared brand trust", "Pure financial investment"], ans: _A3, exp: "Pure financial investment (such as holding-company ownership) is just capital allocation; it rarely creates true operational synergy." },
+      { q: "Which is NOT a diagnostic question for diversification?", opts: ["Are core capabilities related?", "Are resources shareable?", "Do customers overlap?", "Are offices in the same building?"], ans: _A3, exp: "Office location is not a synergy criterion; synergy comes from genuine sharing of capability, resources, and customers." }
+    ],
+
+    // M3
+    m3_nav: "3. Integration vs. Disintegration",
+    m3_title: "Integration vs. Disintegration: IDM vs. Foundry",
+    m3_overview: "Integration vs. Disintegration is another key scope decision: \"make it ourselves\" or \"outsource it\"? The semiconductor industry provides the best side-by-side comparison: the IDM model (Intel, Samsung) chooses vertical integration—designing, manufacturing, and packaging in-house. The Foundry model (TSMC, ASE) chooses vertical disintegration, specializing in one segment of the value chain and leaving the rest to partners.",
+    m3_highlights: ["IDM Model", "Foundry", "OSAT", "Advanced Packaging", "CoWoS", "Disintegration"],
+    m3_p1: "IDM (Integrated Device Manufacturer) is the semiconductor industry's traditional vertically integrated model. A single IDM company handles chip design, wafer fabrication, and packaging/testing. Intel is the canonical IDM, owning everything from x86 architecture design to 14nm/10nm process technology to in-house packaging. Samsung's semiconductor division is also IDM, supplying memory (DRAM, NAND) and logic chips while offering foundry services. IDM's strengths: high technical integration, co-optimization of process and design, robust IP protection. Its weaknesses: enormous capital expenditure, rising technology risk, lower flexibility. As Moore's Law slows and advanced nodes grow more complex, the cost and risk pressures on the IDM model are climbing sharply.",
+    m3_p2: "The Foundry model represents the extreme of vertical disintegration. TSMC pioneered the pure foundry business—focusing exclusively on manufacturing chips for fabless companies (NVIDIA, AMD, Qualcomm, Apple). This separation lets design and manufacturing each specialize and advance. Because TSMC does not compete with its customers, clients trust it with their most advanced designs. At 7nm, 5nm, and 3nm, TSMC has become an irreplaceable global partner. Packaging and testing (OSAT — Outsourced Semiconductor Assembly and Test) is handled by specialists like ASE and Amkor. As Advanced Packaging becomes the new frontier for performance gains, TSMC has also expanded into CoWoS (Chip-on-Wafer-on-Substrate), creating new co-opetition with OSAT players.",
+    m3_p3: "The Integration vs. Disintegration decision is, at its core, a trade-off between transaction costs and economies of scale. When transaction costs are high (unreliable suppliers, hard-to-monitor quality, IP leakage risk), integration (make-it-yourself) is preferable. When scale economies are strong (external suppliers serve many clients at lower cost and higher specialization), disintegration (outsourcing) wins. The semiconductor industry's evolution from IDM-dominated to foundry-led reflects the reality that no single firm can shoulder all the capex and technology risk of leading-edge nodes. Intel's recent launch of Intel Foundry Services (IFS) shows that even the IDM-Foundry boundary is blurring. This structural shift reveals modern industrial governance's deeper logic: when technological complexity exceeds any single firm's internal capacity, specialization through coordination becomes inevitable.",
+    m3_wrapup: "Integration and disintegration are not right-or-wrong choices but contextual judgments. IDM wins when vertical coordination value is high; Foundry wins when specialization value is high. The semiconductor story shows that rising complexity tends to drive vertical disintegration—but when coordination costs grow, new forms of integration (TSMC entering advanced packaging) re-emerge.",
+    m3_terms: [
+      { front: "IDM", back: "Integrated Device Manufacturer: vertically integrated chip design + manufacturing + packaging." },
+      { front: "Foundry", back: "Wafer foundry: focused on manufacturing chips for others; no proprietary product design." },
+      { front: "OSAT", back: "Outsourced Semiconductor Assembly and Test: outsourced packaging and testing services." },
+      { front: "Fabless", back: "Fabless semiconductor company: designs chips only, does not manufacture (e.g., NVIDIA, Qualcomm)." },
+      { front: "Advanced Packaging", back: "2.5D/3D packaging technologies that break single-chip performance limits." },
+      { front: "CoWoS", back: "TSMC's Chip-on-Wafer-on-Substrate advanced packaging technology, used in AI chips." }
+    ],
+    m3_q: [
+      { q: "Which business model does TSMC use?", opts: ["IDM Model", "Pure Foundry", "Fabless", "OSAT"], ans: _A1, exp: "TSMC is a pure foundry—manufacturing chips for others without competing in chip design." },
+      { q: "Which of the following is Fabless?", opts: ["TSMC", "Intel", "NVIDIA", "ASE"], ans: _A2, exp: "NVIDIA designs chips but does not manufacture them — a classic fabless company." },
+      { q: "What is CoWoS?", opts: ["A new process node", "TSMC's advanced packaging technology", "A memory specification", "Chip design software"], ans: _A1, exp: "CoWoS (Chip-on-Wafer-on-Substrate) is TSMC's advanced packaging technology widely used in AI chips." },
+      { q: "What is the IDM model's main weakness?", opts: ["Poor technical integration", "Massive capex and low flexibility", "Cannot protect IP", "Too few employees"], ans: _A1, exp: "IDM requires simultaneous investment in design, manufacturing, and packaging — high capex and lower flexibility." },
+      { q: "The key trade-off for Integration vs. Disintegration is?", opts: ["Firm size", "Transaction cost vs. economies of scale", "Number of employees", "Stock price"], ans: _A1, exp: "The essential trade-off is transaction cost versus economies of scale — high transaction cost favors integration; strong scale economies favor disintegration." }
+    ],
+
+    // M4
+    m4_nav: "4. Governance Spectrum",
+    m4_title: "The Governance Spectrum: From Market to Hierarchy",
+    m4_overview: "Transactions between firms and external partners can be understood along a Governance Spectrum—from the most market-like (Spot Market) to the most hierarchical (M&A), passing through Long-term Agreements, Strategic Alliances, and Joint Ventures. Each stage differs in control, flexibility, commitment, and resource integration.",
+    m4_highlights: ["Spot Market", "Long-term Agreement", "Strategic Alliance", "Non-Equity Alliance", "Joint Venture", "Market vs. Hierarchy"],
+    m4_p1: "The spectrum's left pole is Market—governance via price signals and contract enforcement, with maximum flexibility but minimum control. The right pole is Hierarchy—governance via internal command and integrated management, with maximum control but minimum flexibility. Between these extremes lie hybrid forms, each balancing control and flexibility differently. The choice depends on three factors: asset specificity (the more specific, the more protection needed), frequency (the more frequent, the more long-term relations are valued), and uncertainty (the more uncertain, the more flexible terms are required).",
+    m4_p2: "Stage 1: Spot Market Transaction — one-off purchases at market price, no long-term commitment (commodity markets, retail procurement). Stage 2: Long-term Agreement — multi-year contracts that lock in price, quantity, or quality (e.g., an automaker's three-to-five-year supply contracts with parts vendors). Stage 3: Strategic Alliance, split into two subtypes. Non-Equity Alliances operate through collaboration agreements, technology licensing, or co-marketing without share exchange. Equity-based Alliances involve cross-holdings or minority stakes. The three global airline alliances are textbook non-equity alliances: Star Alliance (EVA Air), SkyTeam (China Airlines), and Oneworld (Starlux)—members share networks, mileage, and lounges while operating independently.",
+    m4_p3: "Stage 4: Joint Venture (JV) — two or more firms jointly invest, manage, and share profits and risks through an independent legal entity. JASM (Japan Advanced Semiconductor Manufacturing) is the joint fab established by TSMC with Sony and Denso in Kumamoto, Japan—each partner contributes technology, capital, or local connections to a newly created firm. Stage 5: M&A (Merger & Acquisition) — full internalization by acquiring 100% of the target, the deepest form of integration. TSMC Arizona is a greenfield investment; ESMC is a JV with Bosch, NXP, and Infineon in Germany—the same firm using different governance modes in different countries showcases strategic diversity. The value of this spectrum lies in recognizing that mode selection is not \"more integration is better\" or \"more market is better\"—it depends on the nature of the transaction.",
+    m4_wrapup: "The governance spectrum offers a systematic framework. Spot markets are simple and flexible for commodity goods. Long-term agreements provide stability for strategic procurement. Strategic alliances combine cooperation with independence for complementary partners. JVs enable shared building for new markets or technologies. M&A delivers full internalization for core businesses requiring absolute control. The best strategists do not cling to a single mode—they match governance to transaction nature.",
+    m4_terms: [
+      { front: "Governance Spectrum", back: "The continuum from Market to Hierarchy describing different degrees of transaction governance." },
+      { front: "Spot Market", back: "One-off transactions where price determines all and no long-term commitment exists." },
+      { front: "Long-term Agreement", back: "Multi-year contracts locking in price, quantity, or quality." },
+      { front: "Non-Equity Alliance", back: "Cooperation via agreement only, no equity stake (e.g., the three airline alliances)." },
+      { front: "Equity-based Alliance", back: "Cooperation involving cross-holdings or minority equity stakes." },
+      { front: "Joint Venture", back: "Independent legal entity jointly invested by two or more firms (e.g., JASM)." }
+    ],
+    m4_q: [
+      { q: "Star Alliance with EVA Air is which stage of governance?", opts: ["Spot Market", "Long-term Agreement", "Non-Equity Strategic Alliance", "M&A"], ans: _A2, exp: "The three airline alliances (Star, SkyTeam, Oneworld) are classic Non-Equity Strategic Alliances—members remain independent." },
+      { q: "JASM is TSMC's joint venture with which two companies in Kumamoto, Japan?", opts: ["Toyota & Honda", "Sony & Denso", "Hitachi & Mitsubishi", "Panasonic & Sharp"], ans: _A1, exp: "JASM is the Kumamoto JV among TSMC, Sony, and Denso." },
+      { q: "What are the two ends of the governance spectrum?", opts: ["Large vs. small firm", "Market vs. Hierarchy", "Upstream vs. downstream", "Domestic vs. international"], ans: _A1, exp: "The spectrum runs from Market (price-based transactions) to Hierarchy (internal command)." },
+      { q: "Which is NOT a determinant of governance choice?", opts: ["Asset specificity", "Transaction frequency", "Uncertainty", "Office decoration"], ans: _A3, exp: "Transaction Cost Economics identifies asset specificity, frequency, and uncertainty as the three determinants." },
+      { q: "Which mode offers the highest control?", opts: ["Spot Market", "Long-term Agreement", "JV", "M&A"], ans: _A3, exp: "M&A fully internalizes the target, granting maximum control but minimum flexibility." }
+    ],
+
+    // M5
+    m5_nav: "5. M&A Deep Dive",
+    m5_title: "M&A Deep Dive: Merger, Acquisition, and Hostile Takeover",
+    m5_overview: "M&A (Merger & Acquisition) is one of the most important tools for external corporate growth. While Merger and Acquisition differ in legal and accounting structure, they are colloquially grouped. Hostile Takeover is a forced acquisition without the target's consent. Every deal moves through Pre-M&A, During-M&A, and Post-M&A stages — each with distinct tasks and risks.",
+    m5_highlights: ["Merger", "Acquisition", "Hostile Takeover", "Pre-M&A", "During-M&A", "Post-M&A Integration"],
+    m5_p1: "Merger and Acquisition differ in deal structure and legal status. A Merger combines two companies into one—either by consolidation (A+B → C, both originals dissolved into a new firm) or by absorption (A absorbs B, with B dissolving into A as a business unit). An Acquisition is A acquiring control of B through a share/stock transaction; B continues to exist as a subsidiary, while A becomes the parent. Most real-world \"M&A\" deals are acquisitions, but statistics and media typically use the M&A label for both.",
+    m5_p2: "A Hostile Takeover occurs when an acquirer bypasses the target's board and bids directly to shareholders via a tender offer. Defenses against hostile takeovers include the Poison Pill (making the bidder's stake more painful as it grows), the White Knight (finding a friendly counter-bidder), the Golden Parachute (raising executive severance to deter takeover), and the Crown Jewel defense (divesting the most valuable assets). In practice hostile takeovers are rare because most acquirers prefer negotiation to ensure smooth post-merger integration.",
+    m5_p3: "The three-stage M&A timeline: Pre-M&A — strategic target setting, target search, initial contact, NDA, Due Diligence (financial / legal / technical / commercial / HR), and valuation/pricing. Due Diligence is the highest-risk stage: many deals reveal undisclosed liabilities, technical flaws, or cultural conflicts only at this point. During-M&A — negotiation, signing, regulatory approval (antitrust, foreign investment review), deal execution, and fund transfer. Post-M&A — Post-Merger Integration (PMI): organizational, system, cultural, talent retention, customer communication, and brand strategy integration. Research consistently shows that over 70% of M&A failures occur in the Post-M&A stage—cultural clashes, loss of key talent, and integration mismanagement are the top three causes. A successful deal requires \"buying right\" (Pre-M&A: correct target and valuation), \"negotiating well\" (During-M&A: structure and protections), and \"integrating well\" (Post-M&A: cross-organization execution). All three are essential.",
+    m5_wrapup: "M&A is not a transaction that ends at signing; it is a three-act play. Pre-M&A sets direction, During-M&A sets terms, Post-M&A determines value. Most failed deals are not \"wrong purchase\" but \"botched integration.\" Remember: closing the deal is only the beginning; creating synergy is the real test.",
+    m5_terms: [
+      { front: "Merger", back: "Combining two firms into one (via consolidation or absorption)." },
+      { front: "Acquisition", back: "Firm A acquires control of firm B; B becomes a subsidiary of A." },
+      { front: "Hostile Takeover", back: "Forced acquisition without the target board's consent." },
+      { front: "Due Diligence", back: "Comprehensive review of the target (financial/legal/technical/commercial/HR)." },
+      { front: "PMI", back: "Post-Merger Integration: integrating organization, systems, culture, and people." },
+      { front: "Tender Offer", back: "Public offer to buy shares directly from shareholders, often used in hostile bids." }
+    ],
+    m5_q: [
+      { q: "After an Acquisition, what is the target firm's legal status?", opts: ["Dissolved", "Becomes the parent", "Becomes a subsidiary", "Listed independently"], ans: _A2, exp: "After an acquisition, the target becomes a subsidiary of the acquirer (parent)." },
+      { q: "Due Diligence happens primarily in which stage?", opts: ["Pre-M&A", "During-M&A", "Post-M&A", "Three years after"], ans: _A0, exp: "Due Diligence is the core activity in the Pre-M&A stage, used to evaluate the target's real value and risks." },
+      { q: "Most M&A failures occur in which stage?", opts: ["Pre-M&A", "During-M&A", "Post-M&A", "After listing"], ans: _A2, exp: "Research shows over 70% of M&A failures occur in Post-M&A integration—mostly due to cultural conflicts and execution issues." },
+      { q: "Which is a defense against Hostile Takeover?", opts: ["Tender Offer", "Poison Pill", "Due Diligence", "Synergy"], ans: _A1, exp: "Poison Pill makes accumulating a hostile stake increasingly painful — a classic defense." },
+      { q: "The difference between consolidate and absorb in a Merger is?", opts: ["Deal size", "Consolidate creates a new firm with both originals dissolved; absorb has one firm absorbing the other", "Consolidate is larger; absorb is smaller", "They are identical"], ans: _A1, exp: "Consolidation: A+B→C (both dissolved). Absorption: A absorbs B (B becomes part of A)." }
+    ],
+
+    // M6
+    m6_nav: "6. Divestitures",
+    m6_title: "Divestitures and Restructuring: Carve-out / Spin-off / Split-off",
+    m6_overview: "Divestiture is a tool for narrowing corporate scope—separating a business unit or subsidiary from the parent. Divestiture is not necessarily a sign of failure; it is often an active move for strategic refocusing. The three main modes—Carve-out, Spin-off, and Split-off—differ along two dimensions: cashflow and shares, producing different tax and control outcomes.",
+    m6_highlights: ["Carve-out", "Spin-off", "Split-off", "Cashflow vs. Shares", "Refocusing", "Restructuring"],
+    m6_p1: "Carve-out is the IPO of a portion of a subsidiary's shares to outside investors, while the parent retains majority control. Carve-out is characterized by \"cashflow in, shares partial\"—the parent gains cash via IPO while retaining partial control. This mode fits situations where the subsidiary has independent operating capability and market value, the parent wants partial monetization without full exit, and the subsidiary's business differs increasingly from the parent but retains strategic value. A historical case: GM's carve-out of its auto-finance arm GMAC.",
+    m6_p2: "Spin-off distributes the subsidiary's shares pro-rata to existing parent shareholders, making the subsidiary an independent listed firm with the parent no longer owning shares. Spin-off is characterized by \"no cashflow, pure share distribution\"—no cash transaction, only equity restructuring. Parent shareholders become shareholders of two separate firms overnight. This fits situations where the subsidiary's strategic direction diverges significantly from the parent, the capital market may value an independent firm higher (unlock value), and the parent wants to refocus on core operations. The classic case: eBay's 2015 Spin-off of PayPal, freeing both firms to pursue their best growth paths.",
+    m6_p3: "Split-off lets parent shareholders exchange their parent shares for subsidiary shares—a share exchange rather than a distribution. Split-off is characterized by \"shares exchanged, no cashflow\"—still no cash, but shareholders actively choose which firm to own rather than passively holding both. Split-off is typically used when the parent wishes to reduce its share count (by absorbing returned parent shares), when different shareholder groups have different investment preferences, or for specific tax advantages. The two key dimensions of any divestiture decision: does the parent need cash (Carve-out vs. Spin-off/Split-off)? Does the subsidiary need to remain strategically tied to the parent (full vs. partial separation)? Each mode signals a different strategic intent to the capital market.",
+    m6_wrapup: "Divestiture is not decline; it is refocusing. Carve-out brings in cash, Spin-off lets shareholders hold both, Split-off lets shareholders actively choose. The differences come down to combinations of cashflow and shares—remember these two dimensions and you can recognize any divestiture design in practice. Both expanding and contracting scope are expressions of strategic choice.",
+    m6_terms: [
+      { front: "Divestiture", back: "Umbrella term for separating a business unit or subsidiary from the parent." },
+      { front: "Carve-out", back: "Partial IPO of a subsidiary; parent retains control. Cashflow in, shares partial." },
+      { front: "Spin-off", back: "Pro-rata distribution of subsidiary shares to parent shareholders; no cash transaction." },
+      { front: "Split-off", back: "Parent shareholders exchange parent shares for subsidiary shares (share exchange)." },
+      { front: "Refocusing", back: "Using divestiture to return resources to core business and strengthen strategic coherence." },
+      { front: "Unlock Value", back: "Independent listing of a subsidiary may yield a higher market valuation than its implicit value within the parent." }
+    ],
+    m6_q: [
+      { q: "What is the core feature of Spin-off?", opts: ["Large cash inflow", "Pure share distribution with no cash transaction", "Parent gets acquired", "Hostile takeover"], ans: _A1, exp: "Spin-off is a pure share distribution—no cash, just pro-rata distribution to parent shareholders." },
+      { q: "Main difference between Carve-out and Spin-off?", opts: ["Carve-out brings in cash; Spin-off does not", "Spin-off always fails", "Carve-out is hostile", "They are identical"], ans: _A0, exp: "Carve-out brings cash via IPO; Spin-off is pure share distribution with no cash." },
+      { q: "In a Split-off, the shareholder's role is?", opts: ["Passively receive both stocks", "Actively exchange parent stock for subsidiary stock", "Lose all equity", "Forced to hold both"], ans: _A1, exp: "Split-off is a share exchange—shareholders choose to become parent or subsidiary holders." },
+      { q: "What did eBay do with PayPal in 2015?", opts: ["Carve-out", "Spin-off", "Split-off", "Hostile Takeover"], ans: _A1, exp: "eBay completed a Spin-off of PayPal in 2015, freeing both firms to pursue their independent growth paths." },
+      { q: "The key dimensions for divestiture decisions are?", opts: ["Firm size and employee count", "Combinations of cashflow and shares", "Time of listing", "Founder's nationality"], ans: _A1, exp: "The three modes differ essentially in their combinations of cashflow and shares." }
+    ],
+
+    // Lab
+    mlab_nav: "7. Interactive Lab",
+    mlab_title: "Interactive Lab",
+    mlab_desc: "Four interactive tools to apply this week's theory to concrete decisions. Each lab is a stand-alone decision simulator that can be retried freely.",
+    mlab_labs: [
+      { title: "Growth Vector Selector", desc: "Input firm conditions (industry saturation, vertical opportunity, geographic coverage); the system recommends the best growth vector (V.I. / H.D. / G.E. / Scale-up)." },
+      { title: "Synergy Score Evaluator", desc: "Input the five sharing dimensions (technology, brand, channel, customer, operations) for the new business; calculate a Synergy Score to determine Related vs. Unrelated." },
+      { title: "Governance Mode Selector", desc: "Input transaction characteristics (asset specificity, frequency, uncertainty); the system recommends the best mode (Spot / Long-term / Alliance / JV / M&A)." },
+      { title: "Divestiture Mode Simulator", desc: "Input parent needs (cash needed, retain control, shareholder preferences); the system recommends Carve-out / Spin-off / Split-off." }
+    ],
+
+    // Resources
+    mres_nav: "8. Learning Resources",
+    mres_title: "External Learning Resources",
+    mres_desc: "Extended reading and case libraries for this week, covering academic journals, industry research, news, and audiovisual resources.",
+
+    // Footer
+    date: "Version 2026.05.11",
+    copyright: "For Educational Use Only",
+    architect_label: "Architect:",
+    architect_name: "Prof. Shihmin Lo",
+    architect_url: "https://www.ibs.ncnu.edu.tw/index.php/faculty/tenured-professor/299-smlo"
+  }
+};
+
+
+// ============== modulesList ==============
+const buildModulesList = (t) => [
+  { id: 0,        num: 0,         title: t.m0_nav,    icon: "🎯" },
+  { id: 1,        num: 1,         title: t.m1_nav,    icon: "📐" },
+  { id: 2,        num: 2,         title: t.m2_nav,    icon: "🔗" },
+  { id: 3,        num: 3,         title: t.m3_nav,    icon: "⚙️" },
+  { id: 4,        num: 4,         title: t.m4_nav,    icon: "📊" },
+  { id: 5,        num: 5,         title: t.m5_nav,    icon: "🤝" },
+  { id: 6,        num: 6,         title: t.m6_nav,    icon: "✂️" },
+  { id: IDX_LAB,  num: IDX_LAB,   title: t.mlab_nav,  icon: "🧪" },
+  { id: IDX_RES,  num: IDX_RES,   title: t.mres_nav,  icon: "🌐" },
+  { id: IDX_ANA,  num: IDX_ANA,   title: (lang) => lang === 'zh' ? `${IDX_ANA}. 學習歷程分析` : `${IDX_ANA}. Learning Analytics`, icon: "📈" }
+];
+
+// ============== H2 ==============
+const H2 = ({ children, icon, number }) => (
+  <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-black text-[#004030] dark:text-[#D8C3A5] mb-6 flex items-center gap-3 flex-wrap">
+    {icon && <span className="text-2xl">{icon}</span>}
+    {number !== undefined && <span>{number}.</span>}
+    <span>{children}</span>
+  </h2>
+);
+
+// ============== LinkCard ==============
+const LinkCard = ({label, url, desc}) => (
+  <a href={url} target="_blank" rel="noopener noreferrer"
+    className="block bg-white dark:bg-slate-800 rounded-xl p-4 border border-slate-200 dark:border-slate-700 hover:border-[#004030] dark:hover:border-[#D8C3A5] hover:shadow-md transition-all group">
+    <span className="font-bold font-serif text-sm text-[#004030] dark:text-[#D8C3A5] group-hover:underline">{label}</span>
+    <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mt-1">{desc}</p>
+  </a>
+);
+
+// ============== FlipCardDeck ==============
+const FlipCardDeck = ({ terms, t, moduleId, onCardRead }) => {
+  const [groupIdx, setGroupIdx] = useState(0);
+  const [flipped, setFlipped] = useState({});
+  const [readSet, setReadSet] = useState(new Set());
+  const [shownSet, setShownSet] = useState(new Set());
+
+  const [shuffledOrder] = useState(() =>
+    [...Array(terms.length).keys()].sort(() => Math.random() - 0.5)
+  );
+  const groupSize = 2;
+  const totalGroups = Math.ceil(terms.length / groupSize);
+  const startIdx = groupIdx * groupSize;
+  const currentCardIndices = shuffledOrder.slice(startIdx, startIdx + groupSize);
+
+  useEffect(() => {
+    const newShown = new Set(shownSet);
+    currentCardIndices.forEach(idx => newShown.add(idx));
+    if (newShown.size !== shownSet.size) setShownSet(newShown);
+  }, [groupIdx]);
+
+  const handleFlip = (origIdx) => {
+    setFlipped(f => ({ ...f, [origIdx]: !f[origIdx] }));
+    if (!readSet.has(origIdx)) {
+      const newRead = new Set(readSet); newRead.add(origIdx); setReadSet(newRead);
+      if (onCardRead) onCardRead(moduleId, newRead.size, shownSet.size, terms.length);
+    }
+  };
+
+  const statusText = t.flip_status
+    .replace('{read}', readSet.size).replace('{shown}', shownSet.size).replace('{total}', terms.length);
+
+  return (
+    <div className="mt-8">
+      <h3 className="text-lg font-bold uppercase tracking-wider text-slate-500 mb-2">{t.key_terms}</h3>
+      <p className="text-sm text-slate-400 mb-4">{statusText}</p>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {currentCardIndices.map((origIdx) => {
+          const term = terms[origIdx];
+          return (
+            <div key={origIdx} className="perspective cursor-pointer h-36" onClick={() => handleFlip(origIdx)}>
+              <div className={`transform-style-3d relative w-full h-full transition-transform duration-500 ${flipped[origIdx] ? 'rotate-y-180' : ''}`}>
+                <div className="backface-hidden absolute inset-0 bg-white dark:bg-slate-800 rounded-xl p-4 flex flex-col items-center justify-center border border-slate-200 dark:border-slate-700 shadow-sm">
+                  <p className="font-serif font-bold text-center text-[#004030] dark:text-[#D8C3A5]">{term.front}</p>
+                  <p className="text-xs text-slate-400 mt-2">{t.flip_prompt}</p>
+                </div>
+                <div className="backface-hidden rotate-y-180 absolute inset-0 bg-[#004030] dark:bg-slate-700 rounded-xl p-4 flex items-center justify-center">
+                  <p className="text-sm text-center text-[#D8C3A5] dark:text-slate-200 leading-relaxed">{term.back}</p>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <div className="flex items-center gap-3 mt-4">
+        <button onClick={() => { setGroupIdx(0); setFlipped({}); }}
+          className="px-4 py-2 text-sm border border-slate-300 dark:border-slate-600 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700">
+          {t.flip_retry}
+        </button>
+        <button onClick={() => groupIdx < totalGroups-1 && setGroupIdx(groupIdx+1)}
+          disabled={groupIdx >= totalGroups-1}
+          className="px-4 py-2 text-sm bg-[#004030] dark:bg-[#D8C3A5] text-white dark:text-[#004030] font-bold rounded-lg disabled:opacity-40">
+          {t.flip_next}
+        </button>
+      </div>
+    </div>
+  );
+};
+
+// ============== ModuleQuiz ==============
+const ModuleQuiz = ({ questions, t, moduleId, onQuizSubmit, moduleName }) => {
+  const [selected, setSelected] = useState({});
+  const [submitted, setSubmitted] = useState({});
+  const [groupIdx, setGroupIdx] = useState(0);
+  const groupSize = 2;
+
+  const [quizIndices] = useState(() =>
+    [...Array(questions.length).keys()].sort(() => Math.random() - 0.5)
+  );
+  const totalGroups = Math.ceil(quizIndices.length / groupSize);
+  const [shuffledMaps] = useState(() =>
+    quizIndices.map(qIdx => {
+      const n = questions[qIdx].opts.length;
+      return [...Array(n).keys()].sort(() => Math.random() - 0.5);
+    })
+  );
+
+  const totalAnswered = Object.keys(selected).length;
+  const computeCorrect = () => {
+    let c = 0;
+    quizIndices.forEach((qIdx, qi) => {
+      if (selected[qi] === undefined) return;
+      if (shuffledMaps[qi][selected[qi]] === _d(questions[qIdx].ans)) c++;
+    });
+    return c;
+  };
+  const statusText = t.quiz_status
+    .replace('{correct}', computeCorrect())
+    .replace('{answered}', totalAnswered)
+    .replace('{total}', quizIndices.length);
+
+  const currentStart = groupIdx * groupSize;
+  const currentIndices = quizIndices.slice(currentStart, currentStart + groupSize);
+
+  const handleGroupSubmit = () => {
+    const allDone = currentIndices.every((_, i) => selected[currentStart + i] !== undefined);
+    if (!allDone) return;
+    setSubmitted(s => ({ ...s, [groupIdx]: true }));
+    if (groupIdx === totalGroups - 1 || Object.keys(submitted).length + 1 === totalGroups) {
+      const wrongQs = [];
+      let correct = 0;
+      quizIndices.forEach((qIdx, qi) => {
+        if (selected[qi] === undefined) return;
+        if (shuffledMaps[qi][selected[qi]] === _d(questions[qIdx].ans)) correct++;
+        else wrongQs.push(questions[qIdx].q);
+      });
+      onQuizSubmit(moduleId, correct, quizIndices.length, wrongQs, moduleName);
+    }
+  };
+
+  return (
+    <div className="mt-8 bg-slate-50 dark:bg-slate-900/50 rounded-2xl p-6 border border-slate-200 dark:border-slate-700">
+      <h3 className="text-lg font-bold font-serif text-[#004030] dark:text-[#D8C3A5] mb-2">{t.quiz_title}</h3>
+      <p className="text-sm text-slate-400 mb-6">{statusText}</p>
+      {currentIndices.map((qIdx, localI) => {
+        const qi = currentStart + localI;
+        const q = questions[qIdx];
+        const sMap = shuffledMaps[qi];
+        const isGrpSub = !!submitted[groupIdx];
+        return (
+          <div key={qIdx} className="mb-6">
+            <p className="font-bold mb-3">{qi+1}. {q.q}</p>
+            <div className="space-y-2">
+              {sMap.map((origIdx, dIdx) => {
+                const isCorrect = origIdx === _d(q.ans);
+                const isSel = selected[qi] === dIdx;
+                return (
+                  <button key={dIdx} onClick={() => !isGrpSub && setSelected(s => ({...s, [qi]: dIdx}))}
+                    className={`w-full text-left px-4 py-3 rounded-lg border transition-all text-sm
+                      ${isGrpSub
+                        ? isCorrect ? 'bg-green-100 border-green-500 dark:bg-green-900/30'
+                          : isSel ? 'bg-red-100 border-red-400 dark:bg-red-900/30' : 'border-slate-200 dark:border-slate-700'
+                        : isSel ? 'border-[#004030] dark:border-[#D8C3A5] bg-[#004030]/5' : 'border-slate-200 dark:border-slate-700 hover:border-slate-400'
+                      }`}>
+                    {q.opts[origIdx]}
+                  </button>
+                );
+              })}
+            </div>
+            {isGrpSub && selected[qi] !== undefined && (
+              <p className={`mt-2 text-sm italic ${
+                shuffledMaps[qi][selected[qi]] === _d(q.ans)
+                  ? 'text-green-600 dark:text-green-400' : 'text-red-500 dark:text-red-400'
+              }`}>
+                {shuffledMaps[qi][selected[qi]] === _d(q.ans)
+                  ? `✓ ${t.correct}` : `✗ ${t.incorrect}`} — {t.explanation}：{q.exp}
+              </p>
+            )}
+          </div>
+        );
+      })}
+      <div className="flex items-center gap-3">
+        {!submitted[groupIdx]
+          ? <button onClick={handleGroupSubmit}
+              disabled={!currentIndices.every((_,i) => selected[currentStart+i] !== undefined)}
+              className="px-6 py-2 bg-[#004030] dark:bg-[#D8C3A5] text-white dark:text-[#004030] font-bold rounded-lg disabled:opacity-40">
+              {t.submit}
+            </button>
+          : <>
+              {groupIdx < totalGroups-1 && (
+                <button onClick={() => setGroupIdx(groupIdx+1)}
+                  className="px-6 py-2 bg-[#004030] dark:bg-[#D8C3A5] text-white dark:text-[#004030] font-bold rounded-lg">
+                  {t.quiz_next}
+                </button>
+              )}
+              <button onClick={() => { setGroupIdx(0); setSelected({}); setSubmitted({}); }}
+                className="px-6 py-2 border border-[#004030] dark:border-[#D8C3A5] text-[#004030] dark:text-[#D8C3A5] font-bold rounded-lg">
+                {t.quiz_retry}
+              </button>
+            </>
+        }
+      </div>
+    </div>
+  );
+};
+
+// ============== SVG 圖示元件 ==============
+
+// M0 主視覺:W12 全景圖(從獨立 SVG 簡化嵌入)
+const SvgM0Hero = () => (
+  <svg viewBox="0 0 700 360" xmlns="http://www.w3.org/2000/svg" className="w-full h-auto max-w-3xl">
+    <defs>
+      <linearGradient id="m0g1" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stopColor="#E8943C"/>
+        <stop offset="50%" stopColor="#A89968"/>
+        <stop offset="100%" stopColor="#004030"/>
+      </linearGradient>
+    </defs>
+    <rect width="700" height="360" fill="#FAFAF7" rx="12"/>
+    {/* 標題 */}
+    <text x="350" y="40" textAnchor="middle" fontFamily="Merriweather" fontSize="18" fontWeight="700" fill="#004030">Corporate Scope · Transactions · Restructuring</text>
+    {/* 三大支柱 */}
+    <g transform="translate(50, 80)">
+      <rect width="180" height="100" rx="8" fill="#FFF" stroke="#1A6F58" strokeWidth="2"/>
+      <text x="90" y="28" textAnchor="middle" fontSize="14" fontWeight="700" fill="#004030">SCOPE</text>
+      <text x="90" y="48" textAnchor="middle" fontSize="11" fill="#555">範疇</text>
+      <text x="90" y="68" textAnchor="middle" fontSize="10" fill="#666">V.I. · H.D. · G.E.</text>
+      <text x="90" y="84" textAnchor="middle" fontSize="9" fill="#888">+ Scale-up</text>
+    </g>
+    <g transform="translate(260, 80)">
+      <rect width="180" height="100" rx="8" fill="#FFF" stroke="#004030" strokeWidth="2"/>
+      <text x="90" y="28" textAnchor="middle" fontSize="14" fontWeight="700" fill="#004030">TRANSACTION</text>
+      <text x="90" y="48" textAnchor="middle" fontSize="11" fill="#555">交易治理</text>
+      <text x="90" y="68" textAnchor="middle" fontSize="9" fill="#666">Spot · LTA · Alliance</text>
+      <text x="90" y="82" textAnchor="middle" fontSize="9" fill="#666">JV · M&amp;A</text>
+    </g>
+    <g transform="translate(470, 80)">
+      <rect width="180" height="100" rx="8" fill="#FFF" stroke="#6B5B95" strokeWidth="2"/>
+      <text x="90" y="28" textAnchor="middle" fontSize="14" fontWeight="700" fill="#4D4170">MODE</text>
+      <text x="90" y="48" textAnchor="middle" fontSize="11" fill="#555">成長/重組</text>
+      <text x="90" y="68" textAnchor="middle" fontSize="9" fill="#666">Greenfield · M&amp;A</text>
+      <text x="90" y="82" textAnchor="middle" fontSize="9" fill="#666">Divestitures</text>
+    </g>
+    {/* 治理光譜 */}
+    <g transform="translate(50, 220)">
+      <text x="0" y="-5" fontSize="10" fontWeight="700" fill="#666">Governance Spectrum</text>
+      <rect width="600" height="20" rx="10" fill="url(#m0g1)"/>
+      <text x="0" y="40" fontSize="9" fill="#A85A0F" fontWeight="700">◀ Market</text>
+      <text x="600" y="40" textAnchor="end" fontSize="9" fill="#004030" fontWeight="700">Hierarchy ▶</text>
+    </g>
+    {/* TSMC 全球佈局 */}
+    <g transform="translate(50, 290)">
+      <rect width="600" height="48" rx="6" fill="#004030"/>
+      <text x="14" y="20" fontSize="10" fontWeight="700" fill="#D8C3A5">Case · TSMC Global</text>
+      <text x="14" y="36" fontSize="9" fill="#FFF">Hsinchu HQ · California · Arizona (Greenfield) · JASM Japan (JV) · ESMC Germany (JV)</text>
+    </g>
+  </svg>
+);
+
+// M1 三向量座標系
+const SvgM1 = () => (
+  <svg viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg" className="w-full h-auto max-w-2xl">
+    <rect width="600" height="360" fill="#FAFAF7" rx="12"/>
+    <text x="300" y="30" textAnchor="middle" fontFamily="Merriweather" fontSize="16" fontWeight="700" fill="#004030">Three Growth Vectors</text>
+    <g transform="translate(300, 200)">
+      {/* H.D./P.D. 水平軸 */}
+      <line x1="-150" y1="0" x2="150" y2="0" stroke="#1A6F58" strokeWidth="2" markerEnd="url(#m1arrow)"/>
+      <text x="158" y="-2" fontSize="11" fontWeight="700" fill="#1A6F58">H.D. / P.D.</text>
+      <text x="158" y="14" fontSize="9" fill="#555">Diversification</text>
+      {/* V.I. 垂直軸 */}
+      <line x1="0" y1="120" x2="0" y2="-120" stroke="#1A6F58" strokeWidth="2" markerEnd="url(#m1arrow)"/>
+      <text x="0" y="-130" textAnchor="middle" fontSize="11" fontWeight="700" fill="#1A6F58">V.I.</text>
+      <text x="0" y="-118" textAnchor="middle" fontSize="9" fill="#555">Vertical Integration</text>
+      {/* G.E. 斜軸朝左下 */}
+      <line x1="0" y1="0" x2="-100" y2="80" stroke="#1A6F58" strokeWidth="2" markerEnd="url(#m1arrow)"/>
+      <text x="-150" y="92" fontSize="11" fontWeight="700" fill="#1A6F58">G.E.</text>
+      <text x="-150" y="106" fontSize="9" fill="#555">Geographic Exp.</text>
+      {/* 原點 */}
+      <circle cx="0" cy="0" r="8" fill="#004030"/>
+      <text x="0" y="-15" textAnchor="middle" fontSize="10" fontWeight="700" fill="#004030">FIRM</text>
+      <text x="14" y="-2" fontSize="11" fontWeight="700" fill="#A85A0F">④ Scale-up</text>
+      <text x="14" y="12" fontSize="9" fill="#555" fontStyle="italic">同業規模擴張</text>
+    </g>
+    <defs>
+      <marker id="m1arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="#1A6F58"/>
+      </marker>
+    </defs>
+  </svg>
+);
+
+// M2 Related vs. Unrelated
+const SvgM2 = () => (
+  <svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" className="w-full h-auto max-w-2xl">
+    <rect width="600" height="320" fill="#FAFAF7" rx="12"/>
+    <text x="300" y="30" textAnchor="middle" fontFamily="Merriweather" fontSize="16" fontWeight="700" fill="#004030">Related vs. Unrelated Diversification</text>
+    {/* Related */}
+    <g transform="translate(40, 60)">
+      <rect width="250" height="240" rx="10" fill="#E8F4EE" stroke="#1A6F58" strokeWidth="2"/>
+      <text x="125" y="28" textAnchor="middle" fontSize="14" fontWeight="700" fill="#004030">RELATED</text>
+      <text x="125" y="48" textAnchor="middle" fontSize="10" fill="#1A6F58" fontStyle="italic">High Synergy</text>
+      <g transform="translate(20, 70)">
+        <rect width="210" height="30" rx="4" fill="#FFF" stroke="#1A6F58"/>
+        <text x="105" y="20" textAnchor="middle" fontSize="11" fontWeight="700" fill="#004030">Apple iPhone</text>
+      </g>
+      <g transform="translate(20, 108)">
+        <rect width="210" height="30" rx="4" fill="#FFF" stroke="#1A6F58"/>
+        <text x="105" y="20" textAnchor="middle" fontSize="11" fontWeight="700" fill="#004030">Apple iPad</text>
+      </g>
+      <g transform="translate(20, 146)">
+        <rect width="210" height="30" rx="4" fill="#FFF" stroke="#1A6F58"/>
+        <text x="105" y="20" textAnchor="middle" fontSize="11" fontWeight="700" fill="#004030">Apple Mac / MacBook</text>
+      </g>
+      <text x="125" y="200" textAnchor="middle" fontSize="9" fill="#1A6F58">✓ 共享 iOS / chip / ecosystem</text>
+      <text x="125" y="218" textAnchor="middle" fontSize="9" fill="#1A6F58">✓ 品牌槓桿、用戶經驗一致</text>
+    </g>
+    {/* Unrelated */}
+    <g transform="translate(310, 60)">
+      <rect width="250" height="240" rx="10" fill="#FFF6E8" stroke="#D87A1F" strokeWidth="2"/>
+      <text x="125" y="28" textAnchor="middle" fontSize="14" fontWeight="700" fill="#A85A0F">UNRELATED</text>
+      <text x="125" y="48" textAnchor="middle" fontSize="10" fill="#D87A1F" fontStyle="italic">Low Synergy</text>
+      <g transform="translate(20, 70)">
+        <rect width="210" height="80" rx="4" fill="#FFF" stroke="#D87A1F"/>
+        <text x="105" y="30" textAnchor="middle" fontSize="11" fontWeight="700" fill="#A85A0F">Apple Car</text>
+        <text x="105" y="48" textAnchor="middle" fontSize="9" fill="#555">(Project Titan)</text>
+        <text x="105" y="64" textAnchor="middle" fontSize="9" fill="#555">2014–2024</text>
+      </g>
+      <text x="125" y="180" textAnchor="middle" fontSize="9" fill="#A85A0F">⚠ 跨足陌生產業</text>
+      <text x="125" y="198" textAnchor="middle" fontSize="9" fill="#A85A0F">⚠ 供應鏈、法規完全不同</text>
+      <text x="125" y="220" textAnchor="middle" fontSize="10" fontWeight="700" fill="#A85A0F">❌ 已於 2024 取消</text>
+    </g>
+  </svg>
+);
+
+// M3 IDM vs Foundry
+const SvgM3 = () => (
+  <svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" className="w-full h-auto max-w-2xl">
+    <rect width="600" height="320" fill="#FAFAF7" rx="12"/>
+    <text x="300" y="30" textAnchor="middle" fontFamily="Merriweather" fontSize="16" fontWeight="700" fill="#004030">IDM vs. Foundry Model</text>
+    {/* IDM */}
+    <g transform="translate(40, 60)">
+      <rect width="250" height="240" rx="10" fill="#F4F0E8" stroke="#A88B5A" strokeWidth="2"/>
+      <text x="125" y="28" textAnchor="middle" fontSize="14" fontWeight="700" fill="#5C4A2E">IDM Model</text>
+      <text x="125" y="46" textAnchor="middle" fontSize="9" fill="#5C4A2E" fontStyle="italic">Vertical Integration</text>
+      <g transform="translate(15, 60)">
+        <rect width="100" height="40" rx="4" fill="#FFF" stroke="#A88B5A"/>
+        <text x="50" y="24" textAnchor="middle" fontSize="11" fontWeight="700" fill="#5C4A2E">Design</text>
+        <rect x="110" width="100" height="40" rx="4" fill="#FFF" stroke="#A88B5A"/>
+        <text x="160" y="24" textAnchor="middle" fontSize="11" fontWeight="700" fill="#5C4A2E">Manufacturing</text>
+      </g>
+      <g transform="translate(60, 115)">
+        <rect width="100" height="40" rx="4" fill="#FFF" stroke="#A88B5A"/>
+        <text x="50" y="24" textAnchor="middle" fontSize="11" fontWeight="700" fill="#5C4A2E">Packaging</text>
+      </g>
+      <text x="125" y="190" textAnchor="middle" fontSize="9" fill="#5C4A2E">一條龍整合</text>
+      <text x="125" y="216" textAnchor="middle" fontSize="10" fontWeight="700" fill="#A85A0F">Intel · Samsung</text>
+    </g>
+    {/* Foundry */}
+    <g transform="translate(310, 60)">
+      <rect width="250" height="240" rx="10" fill="#E8F4EE" stroke="#1A6F58" strokeWidth="2"/>
+      <text x="125" y="28" textAnchor="middle" fontSize="14" fontWeight="700" fill="#004030">Foundry Model</text>
+      <text x="125" y="46" textAnchor="middle" fontSize="9" fill="#004030" fontStyle="italic">Vertical Disintegration</text>
+      <g transform="translate(15, 60)">
+        <rect width="100" height="40" rx="4" fill="#FFF" stroke="#1A6F58"/>
+        <text x="50" y="16" textAnchor="middle" fontSize="10" fontWeight="700" fill="#004030">Fabless</text>
+        <text x="50" y="30" textAnchor="middle" fontSize="8" fill="#666">(NVIDIA/AMD)</text>
+        <rect x="110" width="100" height="40" rx="4" fill="#FFF" stroke="#1A6F58"/>
+        <text x="160" y="16" textAnchor="middle" fontSize="10" fontWeight="700" fill="#004030">Foundry</text>
+        <text x="160" y="30" textAnchor="middle" fontSize="8" fill="#666">(TSMC)</text>
+      </g>
+      <g transform="translate(60, 115)">
+        <rect width="100" height="40" rx="4" fill="#FFF" stroke="#1A6F58"/>
+        <text x="50" y="16" textAnchor="middle" fontSize="10" fontWeight="700" fill="#004030">OSAT</text>
+        <text x="50" y="30" textAnchor="middle" fontSize="8" fill="#666">(ASE 日月光)</text>
+      </g>
+      <text x="125" y="190" textAnchor="middle" fontSize="9" fill="#004030">專業分工 + CoWoS 先進封裝</text>
+      <text x="125" y="216" textAnchor="middle" fontSize="10" fontWeight="700" fill="#004030">TSMC · ASE</text>
+    </g>
+  </svg>
+);
+
+// M4 Governance Spectrum
+const SvgM4 = () => (
+  <svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg" className="w-full h-auto max-w-3xl">
+    <defs>
+      <linearGradient id="m4spec" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stopColor="#E8943C"/>
+        <stop offset="25%" stopColor="#D8A865"/>
+        <stop offset="50%" stopColor="#A89968"/>
+        <stop offset="75%" stopColor="#5C7858"/>
+        <stop offset="100%" stopColor="#004030"/>
+      </linearGradient>
+    </defs>
+    <rect width="700" height="280" fill="#FAFAF7" rx="12"/>
+    <text x="350" y="30" textAnchor="middle" fontFamily="Merriweather" fontSize="16" fontWeight="700" fill="#004030">Governance Spectrum: Market → Hierarchy</text>
+    <rect x="40" y="60" width="620" height="20" rx="10" fill="url(#m4spec)"/>
+    <text x="40" y="55" fontSize="10" fontWeight="700" fill="#A85A0F">◀ MARKET</text>
+    <text x="660" y="55" textAnchor="end" fontSize="10" fontWeight="700" fill="#004030">HIERARCHY ▶</text>
+    {/* 5 階段標記 */}
+    {[
+      {x: 80,  c: "#E8943C", n: "1", t: "Spot"},
+      {x: 200, c: "#D8A865", n: "2", t: "LTA"},
+      {x: 350, c: "#A89968", n: "3", t: "Alliance"},
+      {x: 500, c: "#5C7858", n: "4", t: "JV"},
+      {x: 620, c: "#004030", n: "5", t: "M&A"}
+    ].map((s, i) => (
+      <g key={i} transform={`translate(${s.x}, 70)`}>
+        <circle cx="0" cy="0" r="18" fill={s.c}/>
+        <text x="0" y="5" textAnchor="middle" fontSize="14" fontWeight="700" fill="#FFF">{s.n}</text>
+        <text x="0" y="40" textAnchor="middle" fontSize="11" fontWeight="700" fill={s.c}>{s.t}</text>
+      </g>
+    ))}
+    {/* 案例註腳 */}
+    <g transform="translate(40, 160)">
+      <text fontSize="10" fontWeight="700" fill="#5C4A2E">案例對照</text>
+      <text y="20" fontSize="9" fill="#666">1. Spot Market: 商品市場現貨採購</text>
+      <text y="36" fontSize="9" fill="#666">2. LTA: 汽車廠 3-5 年零組件合約</text>
+      <text y="52" fontSize="9" fill="#666">3. Alliance: 三大航空聯盟 (Star/SkyTeam/Oneworld)</text>
+      <text y="68" fontSize="9" fill="#666">4. JV: JASM (TSMC + Sony + Denso 日本熊本)</text>
+      <text y="84" fontSize="9" fill="#666">5. M&A: TSMC Arizona / ESMC Germany</text>
+    </g>
+  </svg>
+);
+
+// M5 M&A Timeline
+const SvgM5 = () => (
+  <svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" className="w-full h-auto max-w-2xl">
+    <rect width="600" height="300" fill="#FAFAF7" rx="12"/>
+    <text x="300" y="30" textAnchor="middle" fontFamily="Merriweather" fontSize="16" fontWeight="700" fill="#8B4528">M&A Three-Stage Timeline</text>
+    {/* 主軸 */}
+    <line x1="60" y1="150" x2="540" y2="150" stroke="#A85A3C" strokeWidth="3"/>
+    {/* 三階段圓圈 */}
+    {[
+      {x:120, n:"1", t:"Pre-M&A",    d1:"盡職調查", d2:"估值定價"},
+      {x:300, n:"2", t:"During-M&A", d1:"談判簽約", d2:"監管審批"},
+      {x:480, n:"3", t:"Post-M&A",   d1:"整合 PMI",  d2:"文化融合"}
+    ].map((s, i) => (
+      <g key={i} transform={`translate(${s.x}, 150)`}>
+        <circle cx="0" cy="0" r="30" fill="#A85A3C"/>
+        <text x="0" y="6" textAnchor="middle" fontSize="18" fontWeight="700" fill="#FFF">{s.n}</text>
+        <text x="0" y="-50" textAnchor="middle" fontSize="13" fontWeight="700" fill="#8B4528">{s.t}</text>
+        <text x="0" y="55" textAnchor="middle" fontSize="11" fill="#555">{s.d1}</text>
+        <text x="0" y="72" textAnchor="middle" fontSize="11" fill="#555">{s.d2}</text>
+      </g>
+    ))}
+    {/* 失敗率提醒 */}
+    <g transform="translate(60, 240)">
+      <rect width="480" height="40" rx="6" fill="#FFE8DC" stroke="#A85A3C"/>
+      <text x="240" y="18" textAnchor="middle" fontSize="11" fontWeight="700" fill="#8B4528">⚠ 70%+ M&A failures happen in Post-M&A</text>
+      <text x="240" y="34" textAnchor="middle" fontSize="9" fill="#555">文化衝突 · 關鍵人才流失 · 整合執行不力</text>
+    </g>
+  </svg>
+);
+
+// M6 Divestitures 三種模式
+const SvgM6 = () => (
+  <svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" className="w-full h-auto max-w-2xl">
+    <rect width="600" height="320" fill="#FAFAF7" rx="12"/>
+    <text x="300" y="30" textAnchor="middle" fontFamily="Merriweather" fontSize="16" fontWeight="700" fill="#4D4170">Divestitures: Carve-out / Spin-off / Split-off</text>
+    {/* 軸：cashflow vs shares */}
+    <g transform="translate(60, 70)">
+      {/* X 軸 Cashflow */}
+      <line x1="0" y1="200" x2="480" y2="200" stroke="#666" strokeWidth="1.5" markerEnd="url(#m6arrow)"/>
+      <text x="240" y="225" textAnchor="middle" fontSize="11" fontWeight="700" fill="#666">Cashflow →</text>
+      <text x="0" y="225" fontSize="9" fill="#888">No cash</text>
+      <text x="480" y="225" textAnchor="end" fontSize="9" fill="#888">Cash in</text>
+      {/* Y 軸 Shares Distribution */}
+      <line x1="0" y1="200" x2="0" y2="0" stroke="#666" strokeWidth="1.5" markerEnd="url(#m6arrow)"/>
+      <text x="-50" y="100" fontSize="11" fontWeight="700" fill="#666" transform="rotate(-90 -50 100)">Share Exchange</text>
+      {/* Spin-off 左下 */}
+      <g transform="translate(60, 140)">
+        <circle r="36" fill="#EFEAF5" stroke="#6B5B95" strokeWidth="2"/>
+        <text y="-4" textAnchor="middle" fontSize="11" fontWeight="700" fill="#4D4170">Spin-off</text>
+        <text y="12" textAnchor="middle" fontSize="9" fill="#555">分割</text>
+        <text y="48" textAnchor="middle" fontSize="9" fill="#6B5B95">pro-rata distribution</text>
+      </g>
+      {/* Split-off 中下 */}
+      <g transform="translate(240, 100)">
+        <circle r="36" fill="#EFEAF5" stroke="#6B5B95" strokeWidth="2"/>
+        <text y="-4" textAnchor="middle" fontSize="11" fontWeight="700" fill="#4D4170">Split-off</text>
+        <text y="12" textAnchor="middle" fontSize="9" fill="#555">分離</text>
+        <text y="48" textAnchor="middle" fontSize="9" fill="#6B5B95">share exchange</text>
+      </g>
+      {/* Carve-out 右下 */}
+      <g transform="translate(420, 140)">
+        <circle r="36" fill="#EFEAF5" stroke="#6B5B95" strokeWidth="2"/>
+        <text y="-4" textAnchor="middle" fontSize="11" fontWeight="700" fill="#4D4170">Carve-out</text>
+        <text y="12" textAnchor="middle" fontSize="9" fill="#555">分拆</text>
+        <text y="48" textAnchor="middle" fontSize="9" fill="#6B5B95">partial IPO</text>
+      </g>
+    </g>
+    <defs>
+      <marker id="m6arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="#666"/>
+      </marker>
+    </defs>
+  </svg>
+);
+
+const moduleSvgs = { 1: SvgM1, 2: SvgM2, 3: SvgM3, 4: SvgM4, 5: SvgM5, 6: SvgM6 };
+
+// ============== Lab 元件(頂層宣告) ==============
+
+// Lab 1: 成長向量決策器
+const LabGrowthVector = ({lang}) => {
+  const [saturation, setSaturation] = useState(50);
+  const [vertical, setVertical] = useState(50);
+  const [geographic, setGeographic] = useState(50);
+  const tx = lang === 'zh' ? {
+    title: "成長向量決策器",
+    desc: "根據三個情境變數，推薦最適合的成長向量。",
+    s1: "本業市場飽和度", s2: "上下游整合機會", s3: "海外地理覆蓋率",
+    out: "推薦成長向量"
+  } : {
+    title: "Growth Vector Selector",
+    desc: "Recommend the best growth vector based on three context variables.",
+    s1: "Core market saturation", s2: "Vertical integration opportunity", s3: "Overseas coverage",
+    out: "Recommended Vector"
+  };
+  // 推薦邏輯
+  const scores = { VI: vertical, HD: saturation, GE: 100 - geographic, Scale: 100 - saturation };
+  const top = Object.entries(scores).sort((a,b) => b[1] - a[1])[0];
+  const labels = { VI: "V.I. 垂直整合 / Vertical Integration", HD: "H.D./P.D. 水平/產品多角化", GE: "G.E. 地理擴張 / Geographic Expansion", Scale: "Scale-up 規模擴張" };
+
+  return (
+    <div className="bg-white dark:bg-slate-800 rounded-xl p-6 border border-slate-200 dark:border-slate-700">
+      <h3 className="font-serif font-bold text-lg text-[#004030] dark:text-[#D8C3A5] mb-2">{tx.title}</h3>
+      <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">{tx.desc}</p>
+      {[
+        {label: tx.s1, val: saturation, set: setSaturation},
+        {label: tx.s2, val: vertical, set: setVertical},
+        {label: tx.s3, val: geographic, set: setGeographic}
+      ].map((s, i) => (
+        <div key={i} className="mb-4">
+          <div className="flex justify-between text-sm mb-1">
+            <span className="text-slate-700 dark:text-slate-300">{s.label}</span>
+            <span className="font-mono text-[#004030] dark:text-[#D8C3A5]">{s.val}%</span>
+          </div>
+          <input type="range" min="0" max="100" value={s.val} onChange={e => s.set(+e.target.value)}
+            className="w-full accent-[#004030] dark:accent-[#D8C3A5]"/>
+        </div>
+      ))}
+      <div className="mt-6 p-4 bg-[#004030]/5 dark:bg-[#D8C3A5]/10 rounded-lg border-l-4 border-[#D8C3A5]">
+        <p className="text-xs uppercase tracking-wider text-slate-500 mb-1">{tx.out}</p>
+        <p className="font-bold text-[#004030] dark:text-[#D8C3A5] text-lg">{labels[top[0]]}</p>
+        <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">Score: {top[1]}/100</p>
+      </div>
+    </div>
+  );
+};
+
+// Lab 2: 綜效評估器
+const LabSynergy = ({lang}) => {
+  const dims = lang === 'zh'
+    ? ["技術共享", "品牌共享", "通路共享", "顧客重疊", "營運共享"]
+    : ["Tech Share", "Brand Share", "Channel Share", "Customer Overlap", "Operations Share"];
+  const [scores, setScores] = useState(Array(5).fill(50));
+  const tx = lang === 'zh' ? {
+    title: "綜效評估器", desc: "輸入新業務與既有業務的五個共通構面，計算 Synergy Score。",
+    out: "綜效評估", related: "Related Diversification（關聯多角化）", unrelated: "Unrelated Diversification（非關聯多角化）",
+    mid: "Moderate（中度綜效）"
+  } : {
+    title: "Synergy Score Evaluator", desc: "Score the five sharing dimensions to compute a Synergy Score.",
+    out: "Diagnosis", related: "Related Diversification", unrelated: "Unrelated Diversification",
+    mid: "Moderate Synergy"
+  };
+  const total = scores.reduce((a,b) => a+b, 0) / 5;
+  const verdict = total >= 65 ? { label: tx.related, color: "text-green-700 dark:text-green-400", bg: "bg-green-50 dark:bg-green-900/20" }
+    : total >= 40 ? { label: tx.mid, color: "text-amber-700 dark:text-amber-400", bg: "bg-amber-50 dark:bg-amber-900/20" }
+    : { label: tx.unrelated, color: "text-red-700 dark:text-red-400", bg: "bg-red-50 dark:bg-red-900/20" };
+  return (
+    <div className="bg-white dark:bg-slate-800 rounded-xl p-6 border border-slate-200 dark:border-slate-700">
+      <h3 className="font-serif font-bold text-lg text-[#004030] dark:text-[#D8C3A5] mb-2">{tx.title}</h3>
+      <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">{tx.desc}</p>
+      {dims.map((d, i) => (
+        <div key={i} className="mb-3">
+          <div className="flex justify-between text-sm mb-1">
+            <span className="text-slate-700 dark:text-slate-300">{d}</span>
+            <span className="font-mono text-[#004030] dark:text-[#D8C3A5]">{scores[i]}%</span>
+          </div>
+          <input type="range" min="0" max="100" value={scores[i]} onChange={e => {
+            const arr = [...scores]; arr[i] = +e.target.value; setScores(arr);
+          }} className="w-full accent-[#004030] dark:accent-[#D8C3A5]"/>
+        </div>
+      ))}
+      <div className={`mt-6 p-4 rounded-lg border-l-4 border-[#D8C3A5] ${verdict.bg}`}>
+        <p className="text-xs uppercase tracking-wider text-slate-500 mb-1">{tx.out}</p>
+        <p className={`font-bold text-lg ${verdict.color}`}>{verdict.label}</p>
+        <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">Synergy Score: {total.toFixed(0)}/100</p>
+      </div>
+    </div>
+  );
+};
+
+// Lab 3: 治理光譜選擇器
+const LabGovernance = ({lang}) => {
+  const [specificity, setSpecificity] = useState(50);
+  const [frequency, setFrequency] = useState(50);
+  const [uncertainty, setUncertainty] = useState(50);
+  const tx = lang === 'zh' ? {
+    title: "治理光譜選擇器",
+    desc: "根據交易特性的三個因素，推薦最適合的治理模式。",
+    s1: "資產特定性 (Asset Specificity)", s2: "交易頻率 (Frequency)", s3: "不確定性 (Uncertainty)",
+    out: "推薦治理模式"
+  } : {
+    title: "Governance Mode Selector",
+    desc: "Recommend the best governance mode based on transaction characteristics.",
+    s1: "Asset Specificity", s2: "Frequency", s3: "Uncertainty",
+    out: "Recommended Mode"
+  };
+  const total = specificity + frequency + uncertainty;
+  const mode = total < 90 ? "Spot Market"
+    : total < 150 ? "Long-term Agreement"
+    : total < 210 ? "Strategic Alliance"
+    : total < 270 ? "Joint Venture"
+    : "M&A";
+  return (
+    <div className="bg-white dark:bg-slate-800 rounded-xl p-6 border border-slate-200 dark:border-slate-700">
+      <h3 className="font-serif font-bold text-lg text-[#004030] dark:text-[#D8C3A5] mb-2">{tx.title}</h3>
+      <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">{tx.desc}</p>
+      {[
+        {label: tx.s1, val: specificity, set: setSpecificity},
+        {label: tx.s2, val: frequency, set: setFrequency},
+        {label: tx.s3, val: uncertainty, set: setUncertainty}
+      ].map((s, i) => (
+        <div key={i} className="mb-4">
+          <div className="flex justify-between text-sm mb-1">
+            <span className="text-slate-700 dark:text-slate-300">{s.label}</span>
+            <span className="font-mono text-[#004030] dark:text-[#D8C3A5]">{s.val}%</span>
+          </div>
+          <input type="range" min="0" max="100" value={s.val} onChange={e => s.set(+e.target.value)}
+            className="w-full accent-[#004030] dark:accent-[#D8C3A5]"/>
+        </div>
+      ))}
+      <div className="mt-6 p-4 bg-[#004030]/5 dark:bg-[#D8C3A5]/10 rounded-lg border-l-4 border-[#D8C3A5]">
+        <p className="text-xs uppercase tracking-wider text-slate-500 mb-1">{tx.out}</p>
+        <p className="font-bold text-[#004030] dark:text-[#D8C3A5] text-lg">{mode}</p>
+        <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">Composite Score: {total}/300</p>
+      </div>
+    </div>
+  );
+};
+
+// Lab 4: 撤資模式模擬器
+const LabDivestiture = ({lang}) => {
+  const [needCash, setNeedCash] = useState(50);
+  const [retainControl, setRetainControl] = useState(50);
+  const [shareholderChoice, setShareholderChoice] = useState(50);
+  const tx = lang === 'zh' ? {
+    title: "撤資模式模擬器",
+    desc: "根據母公司需求與股東偏好，推薦最適合的撤資模式。",
+    s1: "是否需要現金", s2: "是否保留控制", s3: "股東選擇權",
+    out: "推薦撤資模式"
+  } : {
+    title: "Divestiture Mode Simulator",
+    desc: "Recommend the best divestiture mode based on parent needs and shareholder preferences.",
+    s1: "Cash Needed", s2: "Retain Control", s3: "Shareholder Choice",
+    out: "Recommended Mode"
+  };
+  // 邏輯:現金需求高 → Carve-out;控制需求低 + 沒有現金需求 → Spin-off;股東選擇權高 → Split-off
+  let mode, exp;
+  if (needCash > 60) { mode = "Carve-out"; exp = "Cashflow in, shares partial — 母公司透過 IPO 取得現金且保留多數控制。"; }
+  else if (shareholderChoice > 60 && retainControl < 50) { mode = "Split-off"; exp = "Share exchange — 股東主動以母公司股票交換子公司股票。"; }
+  else { mode = "Spin-off"; exp = "Pure share distribution — 子公司股份按比例分配給母公司股東。"; }
+  return (
+    <div className="bg-white dark:bg-slate-800 rounded-xl p-6 border border-slate-200 dark:border-slate-700">
+      <h3 className="font-serif font-bold text-lg text-[#004030] dark:text-[#D8C3A5] mb-2">{tx.title}</h3>
+      <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">{tx.desc}</p>
+      {[
+        {label: tx.s1, val: needCash, set: setNeedCash},
+        {label: tx.s2, val: retainControl, set: setRetainControl},
+        {label: tx.s3, val: shareholderChoice, set: setShareholderChoice}
+      ].map((s, i) => (
+        <div key={i} className="mb-4">
+          <div className="flex justify-between text-sm mb-1">
+            <span className="text-slate-700 dark:text-slate-300">{s.label}</span>
+            <span className="font-mono text-[#004030] dark:text-[#D8C3A5]">{s.val}%</span>
+          </div>
+          <input type="range" min="0" max="100" value={s.val} onChange={e => s.set(+e.target.value)}
+            className="w-full accent-[#004030] dark:accent-[#D8C3A5]"/>
+        </div>
+      ))}
+      <div className="mt-6 p-4 bg-[#004030]/5 dark:bg-[#D8C3A5]/10 rounded-lg border-l-4 border-[#D8C3A5]">
+        <p className="text-xs uppercase tracking-wider text-slate-500 mb-1">{tx.out}</p>
+        <p className="font-bold text-[#004030] dark:text-[#D8C3A5] text-lg">{mode}</p>
+        <p className="text-sm text-slate-600 dark:text-slate-400 mt-2">{exp}</p>
+      </div>
+    </div>
+  );
+};
+
+// ============== App 主元件 ==============
+function App() {
+  const LS_KEY = 'SMMC_W12_SPA_analytics';
+  const LS_STU = 'SMMC_W12_SPA_student';
+  const loadLS = (key, fb) => { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fb; } catch { return fb; } };
+
+  const [lang, setLang] = useState('en');
+  const [isDark, setIsDark] = useState(true);
+  const [module, setModule] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [ttsState, setTtsState] = useState('idle');
+  const [studentInfo, setStudentInfo] = useState(() => loadLS(LS_STU, { group:'', dept:'', id:'', nameEn:'', nameZh:'' }));
+  const [analytics, setAnalytics] = useState(() => loadLS(LS_KEY, {
+    time: Array(TOTAL).fill(0), clicks: Array(TOTAL).fill(0),
+    quizCorrect: Array(TOTAL).fill(0), quizTotal: Array(TOTAL).fill(0),
+    cardsRead: Array(TOTAL).fill(0), cardsTotal: Array(TOTAL).fill(0),
+    wrongTopics: {}
+  }));
+  const contentRef = useRef(null);
+  const menuRef = useRef(null);
+  const moduleEnterRef = useRef(Date.now());
+  const t = dict[lang];
+  const modulesList = useMemo(() => buildModulesList(t), [lang]);
+
+  useEffect(() => { document.documentElement.classList.toggle('dark', isDark); }, [isDark]);
+  useEffect(() => { try { localStorage.setItem(LS_KEY, JSON.stringify(analytics)); } catch {} }, [analytics]);
+  useEffect(() => { try { localStorage.setItem(LS_STU, JSON.stringify(studentInfo)); } catch {} }, [studentInfo]);
+
+  // 模組停留時間累計
+  useEffect(() => {
+    moduleEnterRef.current = Date.now();
+    return () => {
+      const elapsed = Math.round((Date.now() - moduleEnterRef.current) / 1000);
+      if (elapsed > 0 && elapsed < 3600) {
+        setAnalytics(a => {
+          const tm = [...a.time]; tm[module] += elapsed;
+          return { ...a, time: tm };
+        });
+      }
+    };
+  }, [module]);
+
+  // 點擊數累計
+  useEffect(() => {
+    const handler = (e) => {
+      if (e.target.closest('button, a, input, select')) {
+        setAnalytics(a => {
+          const cl = [...a.clicks]; cl[module] += 1;
+          return { ...a, clicks: cl };
+        });
+      }
+    };
+    document.addEventListener('click', handler);
+    return () => document.removeEventListener('click', handler);
+  }, [module]);
+
+  // 點擊外部關閉選單
+  useEffect(() => {
+    const handler = (e) => { if (menuOpen && menuRef.current && !menuRef.current.contains(e.target)) setMenuOpen(false); };
+    document.addEventListener('mousedown', handler);
+    return () => document.removeEventListener('mousedown', handler);
+  }, [menuOpen]);
+
+  const handleQuizSubmit = (mid, correct, total, wrongQs, moduleName) => {
+    setAnalytics(a => {
+      const qc = [...a.quizCorrect], qt = [...a.quizTotal];
+      qc[mid] = correct; qt[mid] = total;
+      const wt = { ...a.wrongTopics }; wt[mid] = wrongQs || [];
+      return { ...a, quizCorrect: qc, quizTotal: qt, wrongTopics: wt };
+    });
+  };
+
+  const handleCardRead = (mid, readCount, shownCount, totalCount) => {
+    setAnalytics(a => {
+      const cr = [...a.cardsRead], ct = [...a.cardsTotal];
+      cr[mid] = readCount; ct[mid] = totalCount;
+      return { ...a, cardsRead: cr, cardsTotal: ct };
+    });
+  };
+
+  // TTS
+  const handleTTS = (action) => {
+    if (!('speechSynthesis' in window)) return;
+    if (action === 'stop') { speechSynthesis.cancel(); setTtsState('idle'); return; }
+    if (action === 'pause') { speechSynthesis.pause(); setTtsState('paused'); return; }
+    if (action === 'play') {
+      if (ttsState === 'paused') { speechSynthesis.resume(); setTtsState('playing'); return; }
+      speechSynthesis.cancel();
+      let texts = [];
+      if (module === 0) {
+        texts = [t.m0_title, t.m0_intro, t.m0_why, t.m0_why_desc,
+          ...(t.m0_stats||[]).map(s => `${s.label}: ${s.val}`),
+          ...(t.m0_modules||[]).map(m => `${m.title}. ${m.desc}`)];
+      } else if (module >= 1 && module <= NUM_LEARN) {
+        const mk = `m${module}`;
+        texts = [t[`${mk}_title`], t[`${mk}_overview`],
+          ...(t[`${mk}_highlights`]||[]),
+          t[`${mk}_p1`], t[`${mk}_p2`], t[`${mk}_p3`],
+          t[`${mk}_wrapup`],
+          ...(t[`${mk}_terms`]||[]).flatMap(c => [c.front, c.back])];
+      } else if (module === IDX_LAB) {
+        texts = [t.mlab_title, t.mlab_desc, ...(t.mlab_labs||[]).flatMap(l => [l.title, l.desc])];
+      } else if (module === IDX_RES) {
+        texts = [t.mres_title, t.mres_desc];
+      } else if (module === IDX_ANA) {
+        texts = [(lang==='zh'?'學習歷程分析':'Learning Analytics'), t.analytics_desc];
+      }
+      const fullText = texts.filter(Boolean).join(lang === 'zh' ? '。 ' : '. ');
+      const u = new SpeechSynthesisUtterance(fullText);
+      const voices = speechSynthesis.getVoices();
+      if (lang === 'zh') {
+        const v = voices.find(x => x.lang === 'zh-TW' && /Yating|Mei-Jia|Sin-ji/i.test(x.name))
+              || voices.find(x => x.lang === 'zh-TW')
+              || voices.find(x => x.lang.startsWith('zh'));
+        if (v) u.voice = v;
+        u.lang = 'zh-TW'; u.rate = 1.0;
+      } else {
+        const v = voices.find(x => x.lang === 'en-GB' && /Daniel|Oliver/i.test(x.name))
+              || voices.find(x => x.lang === 'en-GB')
+              || voices.find(x => x.lang.startsWith('en'));
+        if (v) u.voice = v;
+        u.lang = 'en-GB'; u.rate = 1.0;
+      }
+      u.onend = () => setTtsState('idle');
+      speechSynthesis.speak(u);
+      setTtsState('playing');
+    }
+  };
+
+  const goToModule = (id) => {
+    handleTTS('stop');
+    setModule(id);
+    setMenuOpen(false);
+    if (contentRef.current) contentRef.current.scrollTop = 0;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const exportCSV = () => {
+    const { group, dept, id, nameEn, nameZh } = studentInfo;
+    if (!group || !dept || !id || !nameEn || !nameZh) {
+      alert(t.analytics_fill_required); return;
+    }
+    const date = new Date();
+    const yyyymmdd = `${date.getFullYear()}${String(date.getMonth()+1).padStart(2,'0')}${String(date.getDate()).padStart(2,'0')}`;
+    const fname = `SMMC_W12_公司範疇與交易模式_${nameEn} ${nameZh}_${yyyymmdd}.csv`;
+    let csv = '\uFEFF'; // UTF-8 BOM
+    csv += 'Field,Value\n';
+    csv += `Group,${group}\nDept,${dept}\nID,${id}\nNameEn,${nameEn}\nNameZh,${nameZh}\n`;
+    csv += `ExportDate,${date.toISOString()}\n\n`;
+    csv += 'Module,TimeSec,Clicks,QuizCorrect,QuizTotal,CardsRead,CardsTotal\n';
+    modulesList.forEach((m, i) => {
+      const title = typeof m.title === 'function' ? m.title(lang) : m.title;
+      csv += `"${title}",${analytics.time[i]||0},${analytics.clicks[i]||0},${analytics.quizCorrect[i]||0},${analytics.quizTotal[i]||0},${analytics.cardsRead[i]||0},${analytics.cardsTotal[i]||0}\n`;
+    });
+    csv += '\nWrong Questions\n';
+    Object.entries(analytics.wrongTopics || {}).forEach(([mid, qs]) => {
+      if (qs && qs.length > 0) {
+        const m = modulesList[+mid];
+        const mt = m ? (typeof m.title === 'function' ? m.title(lang) : m.title) : `M${mid}`;
+        qs.forEach(q => { csv += `"${mt}","${q.replace(/"/g, '""')}"\n`; });
+      }
+    });
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = fname; a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const clearAnalytics = () => {
+    if (!confirm(t.analytics_wp_clear_confirm)) return;
+    setAnalytics({
+      time: Array(TOTAL).fill(0), clicks: Array(TOTAL).fill(0),
+      quizCorrect: Array(TOTAL).fill(0), quizTotal: Array(TOTAL).fill(0),
+      cardsRead: Array(TOTAL).fill(0), cardsTotal: Array(TOTAL).fill(0),
+      wrongTopics: {}
+    });
+  };
+
+  // ============== 渲染 ==============
+  return (
+    <div className="min-h-screen flex flex-col bg-[#f4f4f4] dark:bg-[#0f1419] text-slate-800 dark:text-slate-200">
+
+      {/* === Header h-16 === */}
+      <header className="fixed top-0 left-0 right-0 h-16 bg-[#004030] dark:bg-[#001a14] text-[#D8C3A5] z-40 shadow-lg">
+        <div className="h-full px-4 sm:px-6 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <button onClick={() => setMenuOpen(!menuOpen)} className="md:hidden p-1 hover:bg-white/10 rounded">
+              {menuOpen ? <IconX/> : <IconMenu/>}
+            </button>
+            <button onClick={() => goToModule(0)} className="flex items-center gap-2 hover:opacity-80" title={t.nav_home}>
+              <IconBookOpen size={22}/>
+              <div className="hidden sm:block">
+                <div className="font-serif font-bold text-sm leading-tight">{t.brand}</div>
+                <div className="text-[10px] opacity-70 leading-tight">W12</div>
+              </div>
+            </button>
+          </div>
+
+          <div className="flex items-center gap-1 sm:gap-2">
+            {/* TTS 控制 */}
+            <div className="flex items-center gap-0.5 bg-white/5 rounded-lg px-1">
+              {ttsState === 'playing'
+                ? <button onClick={() => handleTTS('pause')} className="p-1.5 hover:bg-white/10 rounded" title={t.audio_read}><IconPause/></button>
+                : <button onClick={() => handleTTS('play')} className="p-1.5 hover:bg-white/10 rounded" title={t.audio_read}><IconPlay/></button>
+              }
+              <button onClick={() => handleTTS('stop')} className="p-1.5 hover:bg-white/10 rounded"><IconSquare/></button>
+            </div>
+            {/* 語言切換 */}
+            <button onClick={() => setLang(lang === 'en' ? 'zh' : 'en')}
+              className="px-2 py-1 text-xs font-bold hover:bg-white/10 rounded">
+              {lang === 'en' ? '中' : 'EN'}
+            </button>
+            {/* 深淺色 */}
+            <button onClick={() => setIsDark(!isDark)} className="p-1.5 hover:bg-white/10 rounded">
+              {isDark ? <IconSun/> : <IconMoon/>}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* === 行動裝置選單 === */}
+      {menuOpen && (
+        <div ref={menuRef} className="md:hidden fixed top-16 left-0 right-0 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700 z-30 max-h-[70vh] overflow-y-auto shadow-lg">
+          <nav className="p-3 space-y-1">
+            {modulesList.map((m) => {
+              const title = typeof m.title === 'function' ? m.title(lang) : m.title;
+              return (
+                <button key={m.id} onClick={() => goToModule(m.id)}
+                  className={`w-full text-left px-3 py-2 rounded-lg text-sm flex items-center gap-2 ${
+                    module === m.id ? 'bg-[#004030] dark:bg-[#D8C3A5] text-white dark:text-[#004030] font-bold'
+                                    : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
+                  }`}>
+                  <span>{m.icon}</span><span>{title}</span>
+                </button>
+              );
+            })}
+          </nav>
+        </div>
+      )}
+
+      <div className="flex-1 flex pt-16 pb-8 overflow-hidden">
+
+        {/* === Sidebar w-64 === */}
+        <aside className="hidden md:block w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-700 overflow-y-auto flex-shrink-0">
+          <nav className="p-4 space-y-1">
+            <div className="px-3 py-2 text-xs uppercase tracking-wider text-slate-500 font-bold">{t.nav_modules}</div>
+            {modulesList.map((m) => {
+              const title = typeof m.title === 'function' ? m.title(lang) : m.title;
+              return (
+                <button key={m.id} onClick={() => goToModule(m.id)}
+                  className={`w-full text-left px-3 py-2 rounded-lg text-sm flex items-center gap-2 transition-colors ${
+                    module === m.id ? 'bg-[#004030] dark:bg-[#D8C3A5] text-white dark:text-[#004030] font-bold'
+                                    : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
+                  }`}>
+                  <span className="text-base flex-shrink-0">{m.icon}</span>
+                  <span className="leading-tight">{title}</span>
+                </button>
+              );
+            })}
+          </nav>
+        </aside>
+
+        {/* === 主要內容區 === */}
+        <main ref={contentRef} className="flex-1 overflow-y-auto px-4 sm:px-8 md:px-12 py-8 max-w-5xl mx-auto w-full">
+          {renderModule()}
+        </main>
+
+      </div>
+
+      {/* === Footer h-8 === */}
+      <footer className="fixed bottom-0 left-0 right-0 h-8 bg-[#004030] dark:bg-[#001a14] text-[#D8C3A5] text-[10px] sm:text-xs flex items-center justify-between px-4 sm:px-6 z-30">
+        <div>© {t.copyright}</div>
+        <div className="flex items-center gap-3">
+          <span className="hidden sm:inline">{t.architect_label} <a href={t.architect_url} target="_blank" rel="noopener noreferrer" className="hover:underline">{t.architect_name}</a></span>
+          <span>{t.date}</span>
+        </div>
+      </footer>
+    </div>
+  );
+
+  // ============== renderModule 函式 ==============
+  function renderModule() {
+    if (module === 0) return renderM0();
+    if (module >= 1 && module <= NUM_LEARN) return renderLearnModule();
+    if (module === IDX_LAB) return renderLab();
+    if (module === IDX_RES) return renderResources();
+    if (module === IDX_ANA) return renderAnalytics();
+    return null;
+  }
+
+  function renderM0() {
+    return (
+      <div className="space-y-8 animate-fade-in">
+        <div className="text-center">
+          <p className="text-xs uppercase tracking-widest text-slate-500 mb-3">SMMC · EMI · Week 12</p>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-black text-[#004030] dark:text-[#D8C3A5] leading-tight mb-4">{t.m0_title}</h1>
+          <p className="text-sm italic text-slate-500 dark:text-slate-400">{t.subtitle}</p>
+        </div>
+        <div className="flex justify-center"><SvgM0Hero/></div>
+        <div className="bg-[#004030]/5 dark:bg-[#D8C3A5]/5 rounded-2xl p-6 border-l-4 border-[#D8C3A5]">
+          <p className="text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300">{t.m0_intro}</p>
+        </div>
+        {/* 統計卡 */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          {t.m0_stats.map((s, i) => (
+            <div key={i} className="bg-white dark:bg-slate-800 rounded-xl p-4 text-center border border-slate-200 dark:border-slate-700">
+              <div className="text-3xl font-serif font-black text-[#004030] dark:text-[#D8C3A5]">{s.val}</div>
+              <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">{s.label}</div>
+            </div>
+          ))}
+        </div>
+        {/* Why 區塊 */}
+        <div className="bg-slate-50 dark:bg-slate-900/50 rounded-2xl p-6 border border-slate-200 dark:border-slate-700">
+          <h3 className="text-xl font-serif font-bold text-[#004030] dark:text-[#D8C3A5] mb-3">{t.m0_why}</h3>
+          <p className="text-slate-700 dark:text-slate-300 leading-relaxed">{t.m0_why_desc}</p>
+        </div>
+        {/* 模組清單 */}
+        <div>
+          <h3 className="text-lg uppercase tracking-wider font-bold text-slate-500 mb-4">{lang === 'zh' ? '本週六大模組' : 'Six Modules This Week'}</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {t.m0_modules.map((m, i) => (
+              <button key={i} onClick={() => goToModule(i+1)}
+                className="text-left bg-white dark:bg-slate-800 rounded-xl p-4 border border-slate-200 dark:border-slate-700 hover:border-[#004030] dark:hover:border-[#D8C3A5] hover:shadow-md transition-all">
+                <div className="flex items-start gap-3">
+                  <div className="font-serif font-black text-2xl text-[#D8C3A5]">{m.num}</div>
+                  <div className="flex-1">
+                    <div className="font-bold text-[#004030] dark:text-[#D8C3A5] mb-1">{m.title}</div>
+                    <div className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">{m.desc}</div>
+                  </div>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="flex justify-center pt-4">
+          <button onClick={() => goToModule(1)}
+            className="px-6 py-3 bg-[#004030] dark:bg-[#D8C3A5] text-white dark:text-[#004030] font-bold rounded-lg hover:opacity-90 inline-flex items-center gap-2">
+            {t.m0_start} <IconArrowRight/>
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  function renderLearnModule() {
+    const mk = `m${module}`;
+    const SvgComp = moduleSvgs[module];
+    const meta = modulesList[module];
+    const meta_title = typeof meta.title === 'function' ? meta.title(lang) : meta.title;
+    return (
+      <div className="space-y-6 text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300 animate-fade-in">
+        <H2 icon={meta.icon} number={meta.num}>{t[`${mk}_title`]}</H2>
+
+        {/* 1. Overview */}
+        <div className="bg-[#004030]/5 dark:bg-[#D8C3A5]/5 rounded-xl p-5 border-l-4 border-[#D8C3A5]">
+          <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-2">{t.overview_label}</h3>
+          <p>{t[`${mk}_overview`]}</p>
+        </div>
+
+        {/* 2. Highlights */}
+        <div>
+          <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-3">{t.highlights_label}</h3>
+          <div className="flex flex-wrap gap-2">
+            {t[`${mk}_highlights`].map((h, i) => (
+              <span key={i} className="px-3 py-1 bg-[#004030]/10 dark:bg-[#D8C3A5]/10 text-[#004030] dark:text-[#D8C3A5] rounded-full text-sm font-medium">{h}</span>
+            ))}
+          </div>
+        </div>
+
+        {/* 3. Deep Dive */}
+        <div>
+          <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-3">{t.deep_dive_label}</h3>
+          <div className="space-y-4">
+            <p>{t[`${mk}_p1`]}</p>
+            <p className="p-4 bg-slate-100 dark:bg-slate-800 rounded-lg italic font-serif border-l-4 border-[#004030]/30 dark:border-[#D8C3A5]/30">{t[`${mk}_p2`]}</p>
+            <p>{t[`${mk}_p3`]}</p>
+          </div>
+        </div>
+
+        {/* 4. SVG */}
+        {SvgComp && <div className="flex justify-center my-6"><SvgComp/></div>}
+
+        {/* 5. FlipCardDeck */}
+        <FlipCardDeck key={`cards-${module}`} terms={t[`${mk}_terms`]} t={t} moduleId={module} onCardRead={handleCardRead}/>
+
+        {/* 6. Wrap-up */}
+        <div className="bg-slate-100 dark:bg-slate-800 rounded-xl p-5 border border-slate-200 dark:border-slate-700">
+          <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-2">{t.wrapup_label}</h3>
+          <p className="italic">{t[`${mk}_wrapup`]}</p>
+        </div>
+
+        {/* 7. Quiz */}
+        <ModuleQuiz key={`quiz-${module}`} questions={t[`${mk}_q`]} t={t} moduleId={module}
+          onQuizSubmit={handleQuizSubmit} moduleName={t[`${mk}_title`]}/>
+
+        {/* 8. 底部導覽 */}
+        <div className="flex justify-between items-center pt-8 border-t border-slate-200 dark:border-slate-700 mt-8">
+          <button onClick={() => module > 0 && goToModule(module - 1)} disabled={module === 0}
+            className="px-4 py-2 text-sm border border-slate-300 dark:border-slate-600 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40">
+            ← {t.nav_prev}
+          </button>
+          <button onClick={() => module < TOTAL - 1 && goToModule(module + 1)} disabled={module === TOTAL - 1}
+            className="px-4 py-2 text-sm bg-[#004030] dark:bg-[#D8C3A5] text-white dark:text-[#004030] font-bold rounded-lg disabled:opacity-40">
+            {t.nav_next} →
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  function renderLab() {
+    return (
+      <div className="space-y-6 animate-fade-in">
+        <H2 icon="🧪" number={IDX_LAB}>{t.mlab_title}</H2>
+        <p className="text-slate-600 dark:text-slate-400">{t.mlab_desc}</p>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <LabGrowthVector lang={lang}/>
+          <LabSynergy lang={lang}/>
+          <LabGovernance lang={lang}/>
+          <LabDivestiture lang={lang}/>
+        </div>
+        <div className="flex justify-between items-center pt-8 border-t border-slate-200 dark:border-slate-700">
+          <button onClick={() => goToModule(IDX_LAB - 1)}
+            className="px-4 py-2 text-sm border border-slate-300 dark:border-slate-600 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">← {t.nav_prev}</button>
+          <button onClick={() => goToModule(IDX_LAB + 1)}
+            className="px-4 py-2 text-sm bg-[#004030] dark:bg-[#D8C3A5] text-white dark:text-[#004030] font-bold rounded-lg">{t.nav_next} →</button>
+        </div>
+      </div>
+    );
+  }
+
+  function renderResources() {
+    const resources = lang === 'zh' ? [
+      { group: "TSMC 全球佈局案例", items: [
+        { label: "TSMC Arizona 廠官方資訊", url: "https://www.tsmc.com/english/news-events/news/AZ", desc: "TSMC 美國亞利桑那州 Greenfield 投資新聞與里程碑。" },
+        { label: "JASM 日本熊本廠", url: "https://www.jasm.tsmc.com/", desc: "TSMC + Sony + Denso 合資 Joint Venture 案例。" },
+        { label: "ESMC 德國德勒斯登廠", url: "https://www.esmc.com/", desc: "TSMC + Bosch + NXP + Infineon 歐洲合資案。" }
+      ]},
+      { group: "三大航空聯盟", items: [
+        { label: "Star Alliance 星空聯盟", url: "https://www.staralliance.com/", desc: "全球最大航空聯盟,長榮 EVA Air 為會員。" },
+        { label: "SkyTeam 天合聯盟", url: "https://www.skyteam.com/", desc: "華航 China Airlines 所屬聯盟。" },
+        { label: "Oneworld 寰宇一家", url: "https://www.oneworld.com/", desc: "星宇 Starlux 所屬聯盟。" }
+      ]},
+      { group: "Apple 多角化案例", items: [
+        { label: "Apple Newsroom", url: "https://www.apple.com/newsroom/", desc: "Apple 官方新聞,包含產品線多角化策略。" },
+        { label: "Apple Car 取消報導(2024)", url: "https://www.bloomberg.com/news/articles/2024-02-27/apple-cancels-work-on-electric-car-shifting-team-to-generative-ai", desc: "Bloomberg 報導 Apple Car 計畫終止。" }
+      ]},
+      { group: "學術延伸閱讀", items: [
+        { label: "Williamson - Transaction Cost Economics", url: "https://en.wikipedia.org/wiki/Transaction_cost", desc: "交易成本理論的學術起源,Nobel 獎得主 Oliver Williamson 的核心貢獻。" },
+        { label: "HBR - M&A Failures", url: "https://hbr.org/2011/03/the-big-idea-the-new-ma-playbook", desc: "Harvard Business Review 對 M&A 高失敗率的深度分析。" }
+      ]}
+    ] : [
+      { group: "TSMC Global Footprint Cases", items: [
+        { label: "TSMC Arizona Fab", url: "https://www.tsmc.com/english/news-events/news/AZ", desc: "TSMC Arizona Greenfield investment news and milestones." },
+        { label: "JASM Japan (Kumamoto)", url: "https://www.jasm.tsmc.com/", desc: "TSMC + Sony + Denso Joint Venture case." },
+        { label: "ESMC Germany (Dresden)", url: "https://www.esmc.com/", desc: "TSMC + Bosch + NXP + Infineon European JV." }
+      ]},
+      { group: "Three Airline Alliances", items: [
+        { label: "Star Alliance", url: "https://www.staralliance.com/", desc: "World's largest airline alliance; EVA Air is a member." },
+        { label: "SkyTeam", url: "https://www.skyteam.com/", desc: "China Airlines is a SkyTeam member." },
+        { label: "Oneworld", url: "https://www.oneworld.com/", desc: "Starlux Airlines joined Oneworld." }
+      ]},
+      { group: "Apple Diversification", items: [
+        { label: "Apple Newsroom", url: "https://www.apple.com/newsroom/", desc: "Official Apple news including product diversification strategy." },
+        { label: "Apple Car Cancellation (2024)", url: "https://www.bloomberg.com/news/articles/2024-02-27/apple-cancels-work-on-electric-car-shifting-team-to-generative-ai", desc: "Bloomberg coverage of the Apple Car cancellation." }
+      ]},
+      { group: "Academic Extended Reading", items: [
+        { label: "Williamson - Transaction Cost Economics", url: "https://en.wikipedia.org/wiki/Transaction_cost", desc: "The academic origin of TCE — Nobel laureate Oliver Williamson's core contribution." },
+        { label: "HBR - M&A Failures", url: "https://hbr.org/2011/03/the-big-idea-the-new-ma-playbook", desc: "Harvard Business Review's deep dive on why M&A fails." }
+      ]}
+    ];
+    return (
+      <div className="space-y-6 animate-fade-in">
+        <H2 icon="🌐" number={IDX_RES}>{t.mres_title}</H2>
+        <p className="text-slate-600 dark:text-slate-400">{t.mres_desc}</p>
+        {resources.map((g, i) => (
+          <div key={i}>
+            <h3 className="text-sm font-bold uppercase tracking-wider text-[#004030] dark:text-[#D8C3A5] mb-3">{g.group}</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {g.items.map((item, j) => <LinkCard key={j} {...item}/>)}
+            </div>
+          </div>
+        ))}
+        <div className="flex justify-between items-center pt-8 border-t border-slate-200 dark:border-slate-700">
+          <button onClick={() => goToModule(IDX_RES - 1)}
+            className="px-4 py-2 text-sm border border-slate-300 dark:border-slate-600 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">← {t.nav_prev}</button>
+          <button onClick={() => goToModule(IDX_RES + 1)}
+            className="px-4 py-2 text-sm bg-[#004030] dark:bg-[#D8C3A5] text-white dark:text-[#004030] font-bold rounded-lg">{t.nav_next} →</button>
+        </div>
+      </div>
+    );
+  }
+
+  function renderAnalytics() {
+    // 統計
+    const totalTime = analytics.time.reduce((a,b) => a+b, 0);
+    const totalClicks = analytics.clicks.reduce((a,b) => a+b, 0);
+    const totalQC = analytics.quizCorrect.reduce((a,b) => a+b, 0);
+    const totalQT = analytics.quizTotal.reduce((a,b) => a+b, 0);
+    const overallAcc = totalQT > 0 ? Math.round(totalQC / totalQT * 100) : 0;
+    const totalCR = analytics.cardsRead.reduce((a,b) => a+b, 0);
+    const totalCT = analytics.cardsTotal.reduce((a,b) => a+b, 0);
+    const cardUsage = totalCT > 0 ? Math.round(totalCR / totalCT * 100) : 0;
+
+    const fmtTime = (sec) => {
+      if (sec < 60) return `${sec}${t.analytics_sec}`;
+      const m = Math.floor(sec / 60), s = sec % 60;
+      return `${m}m ${s}s`;
+    };
+
+    // 弱點分析(<75%)
+    const weakModules = modulesList.slice(0, NUM_LEARN + 1).filter((m, i) => {
+      if (i === 0) return false;
+      const total = analytics.quizTotal[i] || 0;
+      if (total === 0) return false;
+      const acc = analytics.quizCorrect[i] / total;
+      return acc < 0.75;
+    });
+
+    const required = ['group','dept','id','nameEn','nameZh'].every(k => studentInfo[k]);
+
+    return (
+      <div className="space-y-6 animate-fade-in">
+        <H2 icon="📈" number={IDX_ANA}>{lang === 'zh' ? '學習歷程分析' : 'Learning Analytics'}</H2>
+        <p className="text-slate-600 dark:text-slate-400 text-sm">{t.analytics_desc}</p>
+
+        {/* 統計卡 */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          {[
+            { label: t.analytics_total_time, val: fmtTime(totalTime) },
+            { label: t.analytics_total_clicks, val: `${totalClicks} ${t.analytics_times}` },
+            { label: t.analytics_overall_acc, val: `${overallAcc}%` },
+            { label: t.analytics_card_usage, val: `${cardUsage}%` }
+          ].map((c, i) => (
+            <div key={i} className="bg-white dark:bg-slate-800 rounded-xl p-4 border border-slate-200 dark:border-slate-700 text-center">
+              <div className="text-xs text-slate-500 dark:text-slate-400 uppercase tracking-wider">{c.label}</div>
+              <div className="text-2xl font-serif font-bold text-[#004030] dark:text-[#D8C3A5] mt-1">{c.val}</div>
+            </div>
+          ))}
+        </div>
+
+        {/* 整體進度 */}
+        <div className="bg-white dark:bg-slate-800 rounded-xl p-5 border border-slate-200 dark:border-slate-700">
+          <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-3">{t.analytics_progress_title}</h3>
+          <div className="flex flex-wrap gap-2">
+            {modulesList.slice(0, NUM_LEARN + 1).map((m, i) => {
+              const visited = analytics.time[i] > 0;
+              const quizDone = (analytics.quizTotal[i] || 0) > 0;
+              const bg = quizDone ? 'bg-green-100 dark:bg-green-900/30 border-green-500'
+                       : visited ? 'bg-amber-100 dark:bg-amber-900/30 border-amber-500'
+                       : 'bg-slate-100 dark:bg-slate-700 border-slate-300';
+              return (
+                <button key={m.id} onClick={() => goToModule(m.id)}
+                  className={`px-3 py-1.5 text-xs rounded-lg border ${bg} hover:opacity-80`}>
+                  {m.icon} M{m.num}
+                </button>
+              );
+            })}
+          </div>
+          <div className="flex gap-4 mt-3 text-xs text-slate-500">
+            <span>🟢 {t.analytics_progress_quiz_done}</span>
+            <span>🟡 {t.analytics_progress_visited}</span>
+            <span>⚪ {t.analytics_progress_not_visited}</span>
+          </div>
+        </div>
+
+        {/* 每模組詳細表 */}
+        <div className="bg-white dark:bg-slate-800 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700">
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead className="bg-[#004030] dark:bg-[#001a14] text-[#D8C3A5]">
+                <tr>
+                  <th className="px-3 py-2 text-left">{t.analytics_module}</th>
+                  <th className="px-3 py-2 text-center">{t.analytics_time}</th>
+                  <th className="px-3 py-2 text-center">{t.analytics_clicks}</th>
+                  <th className="px-3 py-2 text-center">{t.analytics_correct_ans_total}</th>
+                  <th className="px-3 py-2 text-center">{t.analytics_cards_read_total}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {modulesList.slice(0, NUM_LEARN + 1).map((m, i) => {
+                  const title = typeof m.title === 'function' ? m.title(lang) : m.title;
+                  const qt = analytics.quizTotal[i] || 0;
+                  const qc = analytics.quizCorrect[i] || 0;
+                  const ct = analytics.cardsTotal[i] || 0;
+                  const cr = analytics.cardsRead[i] || 0;
+                  return (
+                    <tr key={i} className="border-t border-slate-200 dark:border-slate-700">
+                      <td className="px-3 py-2 font-medium">{title}</td>
+                      <td className="px-3 py-2 text-center">{fmtTime(analytics.time[i]||0)}</td>
+                      <td className="px-3 py-2 text-center">{analytics.clicks[i]||0}</td>
+                      <td className="px-3 py-2 text-center">{qt > 0 ? `${qc} / ${qt}` : t.analytics_no_data}</td>
+                      <td className="px-3 py-2 text-center">{ct > 0 ? `${cr} / ${ct}` : '—'}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* 弱點分析 */}
+        <div className="bg-white dark:bg-slate-800 rounded-xl p-5 border border-slate-200 dark:border-slate-700">
+          <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-3">{t.analytics_wp_title}</h3>
+          {weakModules.length === 0
+            ? <p className="text-green-700 dark:text-green-400 italic">{t.analytics_wp_allpass}</p>
+            : <div className="space-y-3">
+                {weakModules.map((m, i) => {
+                  const title = typeof m.title === 'function' ? m.title(lang) : m.title;
+                  const acc = Math.round((analytics.quizCorrect[m.id] / analytics.quizTotal[m.id]) * 100);
+                  const wrongs = analytics.wrongTopics[m.id] || [];
+                  return (
+                    <div key={i} className="bg-red-50 dark:bg-red-900/20 rounded-lg p-3 border-l-4 border-red-400">
+                      <div className="flex justify-between items-center flex-wrap gap-2">
+                        <span className="font-bold">{title}</span>
+                        <span className="text-red-600 dark:text-red-400 font-mono text-sm">{acc}%</span>
+                      </div>
+                      {wrongs.length > 0 && (
+                        <div className="mt-2 text-xs text-slate-600 dark:text-slate-400">
+                          <div className="font-semibold mb-1">{t.analytics_wp_incorrect}</div>
+                          <ul className="list-disc list-inside space-y-1">
+                            {wrongs.map((q, j) => <li key={j}>{q}</li>)}
+                          </ul>
+                        </div>
+                      )}
+                      <button onClick={() => goToModule(m.id)}
+                        className="mt-2 text-xs text-[#004030] dark:text-[#D8C3A5] hover:underline">
+                        {t.analytics_wp_goto}
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+          }
+        </div>
+
+        {/* 基本資料表單 */}
+        <div className="bg-slate-50 dark:bg-slate-900/50 rounded-xl p-5 border border-slate-200 dark:border-slate-700">
+          <h3 className="text-sm font-bold uppercase tracking-wider text-[#004030] dark:text-[#D8C3A5] mb-3">{t.analytics_form_title}</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label className="text-xs text-slate-500 block mb-1">{t.analytics_group}</label>
+              <select value={studentInfo.group} onChange={e => setStudentInfo({...studentInfo, group: e.target.value})}
+                className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg text-sm">
+                <option value="">{t.analytics_group_select}</option>
+                {t.group_options.map(g => <option key={g} value={g}>{g}</option>)}
+              </select>
+            </div>
+            <div>
+              <label className="text-xs text-slate-500 block mb-1">{t.analytics_dept}</label>
+              <input type="text" value={studentInfo.dept} placeholder={t.analytics_dept_ph}
+                onChange={e => setStudentInfo({...studentInfo, dept: e.target.value})}
+                className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg text-sm"/>
+            </div>
+            <div>
+              <label className="text-xs text-slate-500 block mb-1">{t.analytics_id}</label>
+              <input type="text" value={studentInfo.id} placeholder={t.analytics_id_ph}
+                onChange={e => setStudentInfo({...studentInfo, id: e.target.value})}
+                className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg text-sm"/>
+            </div>
+            <div>
+              <label className="text-xs text-slate-500 block mb-1">{t.analytics_name_en}</label>
+              <input type="text" value={studentInfo.nameEn} placeholder={t.analytics_name_en_ph}
+                onChange={e => setStudentInfo({...studentInfo, nameEn: e.target.value})}
+                className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg text-sm"/>
+            </div>
+            <div className="sm:col-span-2">
+              <label className="text-xs text-slate-500 block mb-1">{t.analytics_name_zh}</label>
+              <input type="text" value={studentInfo.nameZh} placeholder={t.analytics_name_zh_ph}
+                onChange={e => setStudentInfo({...studentInfo, nameZh: e.target.value})}
+                className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg text-sm"/>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-3 mt-4">
+            <button onClick={exportCSV} disabled={!required}
+              className="px-5 py-2 bg-[#004030] dark:bg-[#D8C3A5] text-white dark:text-[#004030] font-bold rounded-lg disabled:opacity-40 text-sm">
+              {t.analytics_export_csv}
+            </button>
+            <button onClick={clearAnalytics}
+              className="px-4 py-2 border border-red-400 text-red-600 dark:text-red-400 rounded-lg text-sm hover:bg-red-50 dark:hover:bg-red-900/20">
+              {t.analytics_wp_clear}
+            </button>
+          </div>
+          {!required && <p className="text-xs text-slate-400 mt-2">{t.analytics_fill_required}</p>}
+          <p className="text-xs text-slate-400 mt-2">{t.analytics_wp_saved}</p>
+        </div>
+
+        <div className="flex justify-between items-center pt-8 border-t border-slate-200 dark:border-slate-700">
+          <button onClick={() => goToModule(IDX_ANA - 1)}
+            className="px-4 py-2 text-sm border border-slate-300 dark:border-slate-600 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">← {t.nav_prev}</button>
+          <button onClick={() => goToModule(0)}
+            className="px-4 py-2 text-sm bg-[#004030] dark:bg-[#D8C3A5] text-white dark:text-[#004030] font-bold rounded-lg">{t.nav_home} ↑</button>
+        </div>
+      </div>
+    );
+  }
+}
+
+// ============== Render ==============
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
